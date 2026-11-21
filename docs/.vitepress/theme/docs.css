@@ -7,10 +7,3 @@
 body {
   anchor-name: --body;
 }
-
-.card {
-  border-radius: 4px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-  padding: 1rem;
-}
