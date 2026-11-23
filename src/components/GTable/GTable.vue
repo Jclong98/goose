@@ -64,19 +64,13 @@ defineSlots<HeaderSlots & CellSlots>();
 <style scoped>
 @layer components {
   table {
-    --table-bg: white;
+    --table-bg: var(--color-surface-1);
 
     display: grid;
     grid-template-columns: v-bind(gridTemplateColumns);
     overflow: auto;
     isolation: isolate;
     container: table-container / scroll-state;
-  }
-
-  .dark {
-    table {
-      --table-bg: var(--color-neutral-800);
-    }
   }
 
   thead,
