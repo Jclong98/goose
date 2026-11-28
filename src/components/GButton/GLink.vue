@@ -4,11 +4,12 @@ import "./GButton.css";
 import type { RouterLinkProps } from "vue-router";
 import { RouterLink } from "vue-router";
 import LoadingThrobber from "./LoadingThrobber.vue";
+import type { GButtonVariant } from "./types.ts";
 
 const props = withDefaults(
   defineProps<
     RouterLinkProps & {
-      variant?: "primary" | "neutral" | "ghost" | "link";
+      variant?: GButtonVariant;
       loading?: boolean;
     }
   >(),

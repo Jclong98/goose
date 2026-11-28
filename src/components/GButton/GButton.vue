@@ -1,10 +1,11 @@
 <script lang="ts" setup>
 import "./GButton.css";
 import LoadingThrobber from "./LoadingThrobber.vue";
+import type { GButtonVariant } from "./types.ts";
 
 const props = withDefaults(
   defineProps<{
-    variant?: "primary" | "neutral" | "ghost" | "link" | "danger";
+    variant?: GButtonVariant;
     disabled?: boolean | "lite";
     loading?: boolean;
   }>(),
