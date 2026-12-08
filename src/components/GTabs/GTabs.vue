@@ -1,70 +1,47 @@
 <script lang="ts" setup>
 import { useUniqueId } from "@/composables";
-import { computed, provide, ref, useTemplateRef } from "vue";
+import { provide, useTemplateRef } from "vue";
+import { modelValueKey, selectTabKey, tabAnchorKey } from "./keys";
 
 const tablistId = useUniqueId();
-const selectedId = ref<string>();
 const modelValue = defineModel<string>();
 
-const currentTab = computed({
-  get() {
-    return {
-      id: selectedId.value,
-      value: modelValue.value ?? "",
-    };
-  },
-  set(v) {
-    selectedId.value = v.id;
-    modelValue.value = v.value;
-  },
-});
+const tabAnchorName = `--tab-anchor-${tablistId.value}`;
 
-const tabAnchorName = computed(() => `--tab-anchor-${tablistId.value}`);
+provide(tabAnchorKey, tabAnchorName);
+provide(modelValueKey, modelValue);
+provide(selectTabKey, (value: string) => (modelValue.value = value));
 
-provide("tabAnchorName", tabAnchorName);
-provide("currentTab", currentTab);
+const KEY_ACTIONS: Record<string, -1 | 1 | "first" | "last"> = {
+  ArrowLeft: -1,
+  ArrowUp: -1,
+  ArrowRight: 1,
+  ArrowDown: 1,
+  Home: "first",
+  End: "last",
+};
 
 const tablist = useTemplateRef("tablist");
 
-function getTabs() {
-  return tablist.value?.querySelectorAll<HTMLElement>('[role="tab"]');
-}
+function onKeydown(e: KeyboardEvent) {
+  const action = KEY_ACTIONS[e.key];
+  if (action === undefined) return;
+  e.preventDefault();
 
-function focusTab(direction: -1 | 1) {
-  // find all tabs in tablist
-  const tabs = getTabs();
+  const tabs = [...(tablist.value?.querySelectorAll<HTMLElement>('[role="tab"]') ?? [])];
+  if (!tabs.length) return;
 
-  if (!tabs?.length) return;
+  if (action === "first") return tabs[0].focus();
+  if (action === "last") return tabs[tabs.length - 1].focus();
 
-  const focusedIndex = Array.from(tabs || []).findIndex((tab) => tab === document.activeElement);
-
-  const next = (focusedIndex + direction + tabs.length) % tabs.length;
-  tabs?.[next]?.focus();
-}
-
-function focusFirstTab() {
-  const tabs = getTabs();
-  tabs?.[0]?.focus();
-}
-
-function focusLastTab() {
-  const tabs = getTabs();
-  tabs?.[tabs.length - 1]?.focus();
+  const focused = tabs.indexOf(document.activeElement as HTMLElement);
+  if (focused === -1) return tabs[action === 1 ? 0 : tabs.length - 1].focus();
+  tabs[(focused + action + tabs.length) % tabs.length].focus();
 }
 </script>
 
 <template>
-  <div
-    ref="tablist"
-    role="tablist"
-    class="g-tabs"
-    @keydown.prevent.left="focusTab(-1)"
-    @keydown.prevent.up="focusTab(-1)"
-    @keydown.prevent.right="focusTab(1)"
-    @keydown.prevent.down="focusTab(1)"
-    @keydown.prevent.home="focusFirstTab"
-    @keydown.prevent.end="focusLastTab"
-  >
+  <div ref="tablist" role="tablist" class="g-tabs" @keydown="onKeydown">
     <slot></slot>
   </div>
 </template>
@@ -73,11 +50,13 @@ function focusLastTab() {
 @layer components {
   .g-tabs {
     position: relative;
+    display: flex;
+    border-bottom: 1px solid var(--color-border-surface-1);
 
     &::after {
       content: "";
       position: absolute;
-      bottom: anchor(bottom);
+      bottom: calc(anchor(bottom) - 1px);
       left: anchor(left);
       right: anchor(right);
       position-anchor: v-bind("tabAnchorName");
