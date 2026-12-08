@@ -6,4 +6,5 @@
 /* Fonts are opt-in: import "@jclong98/goose/fonts.css" in your app. */
 body {
   font-family: "Rubik", sans-serif;
+  interpolate-size: allow-keywords;
 }

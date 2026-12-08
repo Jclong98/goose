@@ -7,6 +7,12 @@ const props = withDefaults(
     is?: string | Component;
     value: string;
     id: string;
+
+    /**
+     * ID of the controlled panel
+     * Must match the panel's ID
+     */
+    controls: string;
   }>(),
   {
     is: "button",
@@ -39,6 +45,7 @@ function onClick() {
     :aria-selected="isSelected"
     :tabindex="isSelected ? 0 : -1"
     class="g-tab"
+    :aria-controls="props.controls"
     @click="onClick"
   >
     <slot></slot>
