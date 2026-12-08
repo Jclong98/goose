@@ -7,5 +7,6 @@ export * from "./GPopover";
 export * from "./GSegmentedControl";
 export * from "./GSelect";
 export * from "./GTable";
+export * from "./GTabs";
 export * from "./GTimeline";
 export * from "./GToastContainer";

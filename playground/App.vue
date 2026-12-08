@@ -1,38 +1,20 @@
 <script lang="ts" setup>
-import { GButton } from "@/components/GButton";
-import { CARD_VARIANTS, GCard } from "@/components/GCard";
-import { useDark, useToggle } from "@vueuse/core";
+import { ref } from "vue";
+import DarkToggle from "./DarkToggle.vue";
 
-const isDark = useDark();
-const toggleDark = useToggle(isDark);
+import { GTab, GTabs } from "@/components";
+
+const currentTab = ref("t1");
 </script>
 
 <template>
-  <div class="bg-surface-3 grid h-screen p-8">
-    <GCard class="rounded-lg border" is="article">
-      <GCard variant="info" class="px-4 py-2" is="header">
-        <span class="text-xl font-medium">Card Header</span>
-      </GCard>
+  <div class="bg-surface-1 min-h-screen">
+    <DarkToggle />
 
-      <GCard class="flex-1 gap-2 overflow-auto px-4 py-2">
-        <div class="flex flex-col gap-2">
-          <GCard
-            v-for="variant in CARD_VARIANTS"
-            :key="variant"
-            :variant="variant"
-            class="rounded border px-4 py-3"
-            is="button"
-            interactive
-          >
-            <p>{{ variant }}</p>
-          </GCard>
-        </div>
-      </GCard>
-
-      <GCard variant="surface-2" class="flex-row justify-end gap-2 border-t p-2" is="footer">
-        <GButton @click="toggleDark()">Click</GButton>
-        <GButton @click="toggleDark()" variant="primary">Click</GButton>
-      </GCard>
-    </GCard>
+    <GTabs>
+      <GTab value="t1" id="tab-1">Tab One</GTab>
+      <GTab value="t2" id="tab-2">Tab Two</GTab>
+      <GTab value="t3" id="tab-3">Tab Three</GTab>
+    </GTabs>
   </div>
 </template>
