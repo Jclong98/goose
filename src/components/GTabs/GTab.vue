@@ -1,10 +1,10 @@
-<script lang="ts" setup generic="T">
-import { computed, inject, onMounted, toRaw, type Component, type Ref } from "vue";
+<script lang="ts" setup>
+import { computed, inject, onMounted, watch, type Component, type Ref } from "vue";
 
 const props = withDefaults(
   defineProps<{
     is?: string | Component;
-    value: T;
+    value: string;
     id: string;
   }>(),
   {
@@ -12,14 +12,23 @@ const props = withDefaults(
   },
 );
 
-const currentTab = inject<Ref<{ id: string; value: T }>>("currentTab");
+const currentTab = inject<Ref<{ id: string; value: string }>>("currentTab");
+const tabAnchorName = inject<Ref<string>>("tabAnchorName");
 
-// Selection is driven by the model value, so the parent can control the
-// default selection via v-model. `id` is only for DOM/aria concerns.
-// `toRaw` on both sides so a reactive proxy matches its raw object.
-// For object values, identity must be stable — pass a constant, not an
-// inline literal.
-const isSelected = computed(() => toRaw(currentTab!.value.value) === toRaw(props.value));
+const isSelected = computed(() => currentTab!.value.value === props.value);
+
+// Keep GTabs' selectedId in sync with the value-based selection, so things
+// keyed off the id (e.g. CSS anchor positioning) work even when the parent
+// sets the default via v-model instead of a click.
+watch(
+  isSelected,
+  (selected) => {
+    if (selected && currentTab!.value.id !== props.id) {
+      currentTab!.value = { id: props.id, value: props.value };
+    }
+  },
+  { immediate: true },
+);
 
 onMounted(() => {
   // If no default value was provided, adopt the first mounted tab.
@@ -55,7 +64,9 @@ function onClick() {
     cursor: pointer;
 
     background-color: var(--color-surface-1);
+    color: var(--color-on-surface-1);
     border: 1px solid transparent;
+    padding: 0.5em 1em;
 
     &:hover {
       background-color: var(--color-surface-1-hover);
@@ -66,7 +77,7 @@ function onClick() {
     }
 
     &.--selected {
-      border-color: var(--color-success);
+      anchor-name: v-bind(tabAnchorName);
     }
   }
 }

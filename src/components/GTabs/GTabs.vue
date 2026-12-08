@@ -1,22 +1,27 @@
-<script lang="ts" setup generic="T">
+<script lang="ts" setup>
+import { useUniqueId } from "@/composables";
 import { computed, provide, ref, useTemplateRef } from "vue";
 
-const id = ref<string>();
-const modelValue = defineModel<T>();
+const tablistId = useUniqueId();
+const selectedId = ref<string>();
+const modelValue = defineModel<string>();
 
 const currentTab = computed({
   get() {
     return {
-      id: id.value,
-      value: modelValue.value,
+      id: selectedId.value,
+      value: modelValue.value ?? "",
     };
   },
   set(v) {
-    id.value = v.id;
+    selectedId.value = v.id;
     modelValue.value = v.value;
   },
 });
 
+const tabAnchorName = computed(() => `--tab-anchor-${tablistId.value}`);
+
+provide("tabAnchorName", tabAnchorName);
 provide("currentTab", currentTab);
 
 const tablist = useTemplateRef("tablist");
@@ -52,6 +57,7 @@ function focusLastTab() {
   <div
     ref="tablist"
     role="tablist"
+    class="g-tabs"
     @keydown.prevent.left="focusTab(-1)"
     @keydown.prevent.up="focusTab(-1)"
     @keydown.prevent.right="focusTab(1)"
@@ -62,3 +68,25 @@ function focusLastTab() {
     <slot></slot>
   </div>
 </template>
+
+<style scoped>
+@layer components {
+  .g-tabs {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: anchor(bottom);
+      left: anchor(left);
+      right: anchor(right);
+      position-anchor: v-bind("tabAnchorName");
+      height: 4px;
+      transition: all 0.3s;
+      border-radius: 999px;
+
+      background-color: var(--color-goose);
+    }
+  }
+}
+</style>
