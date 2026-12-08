@@ -1,8 +1,6 @@
 <script lang="ts" setup generic="T">
 import { computed, provide, ref, useTemplateRef } from "vue";
 
-const props = defineProps<{}>();
-
 const id = ref<string>();
 const modelValue = defineModel<T>();
 
@@ -62,6 +60,5 @@ function focusLastTab() {
     @keydown.prevent.end="focusLastTab"
   >
     <slot></slot>
-    <pre>{{ currentTab }}</pre>
   </div>
 </template>
