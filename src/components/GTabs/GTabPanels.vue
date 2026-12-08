@@ -13,7 +13,14 @@ provide(
 </script>
 
 <template>
-  <div>
+  <div class="g-tab-panels">
     <slot></slot>
   </div>
 </template>
+
+<style scoped>
+.g-tab-panels {
+  display: flex;
+  flex-direction: column;
+}
+</style>

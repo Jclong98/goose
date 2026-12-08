@@ -52,11 +52,13 @@ function onKeydown(e: KeyboardEvent) {
     position: relative;
     display: flex;
     border-bottom: 1px solid var(--color-border-surface-1);
+    overflow-x: auto;
+    scrollbar-width: none;
 
     &::after {
       content: "";
       position: absolute;
-      bottom: calc(anchor(bottom) - 1px);
+      bottom: anchor(bottom);
       left: anchor(left);
       right: anchor(right);
       position-anchor: v-bind("tabAnchorName");

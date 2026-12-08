@@ -17,7 +17,14 @@ const isVisible = computed(() => tab?.value === props.value);
 </script>
 
 <template>
-  <div role="tabpanel" v-show="isVisible" :aria-describedby="props.describedBy">
+  <div class="g-tab-panel" role="tabpanel" v-show="isVisible" :aria-describedby="props.describedBy">
     <slot></slot>
   </div>
 </template>
+
+<style scoped>
+.g-tab-panel {
+  display: flex;
+  flex-direction: column;
+}
+</style>
