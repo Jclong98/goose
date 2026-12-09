@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import { computed, provide } from "vue";
+import { tabValueKey } from "./keys";
 
 const props = defineProps<{
   value: string;
 }>();
 
-import { tabValueKey } from "./keys";
 provide(
   tabValueKey,
   computed(() => props.value),
