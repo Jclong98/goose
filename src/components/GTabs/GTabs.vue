@@ -49,7 +49,7 @@ function onKeydown(e: KeyboardEvent) {
     ref="tablist"
     role="tablist"
     class="g-tabs"
-    :class="[`--${props.orientation}`]"
+    :class="`--${props.orientation}`"
     @keydown="onKeydown"
   >
     <slot></slot>
@@ -61,22 +61,27 @@ function onKeydown(e: KeyboardEvent) {
   .g-tabs {
     position: relative;
     display: flex;
-    border-bottom: 1px solid var(--color-border-surface-1);
+
     overflow-x: auto;
     scrollbar-width: none;
 
     &::after {
       content: "";
       position: absolute;
-      bottom: calc(anchor(bottom) + 4px);
-      left: calc(anchor(left) + 4px);
-      right: calc(anchor(right) + 4px);
       position-anchor: v-bind("tabAnchorName");
-      height: 4px;
       transition: all 0.3s;
-      border-radius: 999px;
+      border-radius: 1vw;
 
       background-color: var(--color-goose);
+    }
+
+    &.--horizontal {
+      &::after {
+        bottom: calc(anchor(bottom) + 4px);
+        left: calc(anchor(left) + 4px);
+        right: calc(anchor(right) + 4px);
+        height: 4px;
+      }
     }
 
     &.--vertical {
@@ -86,10 +91,7 @@ function onKeydown(e: KeyboardEvent) {
         left: calc(anchor(left) + 4px);
         top: calc(anchor(top) + 4px);
         bottom: calc(anchor(bottom) + 4px);
-        right: unset;
-
         width: 4px;
-        height: unset;
       }
     }
   }

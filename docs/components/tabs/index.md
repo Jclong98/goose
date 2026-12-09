@@ -9,6 +9,7 @@ next:
 
 <script setup>
 import BasicUsage from './BasicUsage.vue'
+import Vertical from './Vertical.vue'
 import Keyboard from './Keyboard.vue'
 </script>
 
@@ -31,6 +32,13 @@ The tabs and panels are paired by `value`. Each `GTab` gets an `id` and points a
 
 <!-- example -->
 <BasicUsage />
+
+### Vertical
+
+Set `orientation="vertical"` to stack the tabs in a column.
+
+<!-- example -->
+<Vertical />
 
 ### Keyboard
 

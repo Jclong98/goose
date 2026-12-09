@@ -26,5 +26,6 @@ const isVisible = computed(() => tab?.value === props.value);
 .g-tab-panel {
   display: flex;
   flex-direction: column;
+  flex: 1;
 }
 </style>

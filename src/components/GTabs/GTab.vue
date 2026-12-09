@@ -64,6 +64,7 @@ function onClick() {
     display: flex;
     flex-wrap: nowrap;
     white-space: nowrap;
+    font-weight: 500;
 
     &:hover {
       background-color: var(--color-surface-1-hover);
