@@ -61,6 +61,7 @@ export default defineConfig({
             { text: "GDrawer", link: "/components/drawer/index" },
             { text: "GSegmentedControl", link: "/components/segmented-control/index" },
             { text: "GTable", link: "/components/table/index" },
+            { text: "GTabs", link: "/components/tabs/index" },
             { text: "GTimeline", link: "/components/timeline/index" },
             { text: "GSelect", link: "/components/select/index" },
             { text: "GGraph", link: "/components/graph/index" },

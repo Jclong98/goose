@@ -3,8 +3,8 @@ prev:
   text: "GSegmentedControl"
   link: "/components/segmented-control"
 next:
-  text: "GTimeline"
-  link: "/components/timeline"
+  text: "GTabs"
+  link: "/components/tabs"
 ---
 
 <script setup>

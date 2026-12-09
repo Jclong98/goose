@@ -1,7 +1,7 @@
 ---
 prev:
-  text: "GTable"
-  link: "/components/table"
+  text: "GTabs"
+  link: "/components/tabs"
 next:
   text: "GSelect"
   link: "/components/select"
