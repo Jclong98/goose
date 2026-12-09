@@ -11,6 +11,15 @@ const currentTab = ref("t1");
   <div class="bg-surface-1 min-h-screen">
     <DarkToggle />
     <GCard class="m-8 rounded-lg border">
+      <GTabs v-model="currentTab" orientation="vertical">
+        <GTab value="t1" id="tab-1" controls="tab-panel-1">Tab One</GTab>
+        <GTab value="t2" id="tab-2" controls="tab-panel-2">Tab Two</GTab>
+        <GTab value="t3" id="tab-3" controls="tab-panel-3">Tab Three</GTab>
+        <GTab value="t4" id="tab-4" controls="tab-panel-4">Tab Four</GTab>
+        <GTab value="t5" id="tab-5" controls="tab-panel-5">Tab Five</GTab>
+        <GTab value="t6" id="tab-6" controls="tab-panel-6">Tab Six</GTab>
+      </GTabs>
+
       <GTabs v-model="currentTab">
         <GTab value="t1" id="tab-1" controls="tab-panel-1">Tab One</GTab>
         <GTab value="t2" id="tab-2" controls="tab-panel-2">Tab Two</GTab>
