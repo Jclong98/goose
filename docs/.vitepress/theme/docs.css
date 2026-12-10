@@ -3,7 +3,7 @@
 @import "../../../src/assets/fonts.css";
 /* Tailwind in VitePress only scans docs files by default; this adds the library component files
    to the scan graph so utility classes used inside src/components are generated for docs too. */
-@source "../../../src/components /**/ *.vue";
+@source "../../../src/components/**/*.vue";
 
 body {
   anchor-name: --body;
