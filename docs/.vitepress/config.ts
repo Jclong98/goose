@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import Components from "unplugin-vue-components/vite";
 import { defineConfig } from "vitepress";
 import { componentMetaPlugin } from "./plugins/component-meta-plugin";
+import { fixCssLayerOrder } from "./plugins/css-layer-order";
 import { exampleWrapperPlugin } from "./plugins/example-wrapper-plugin";
 
 const srcDir = fileURLToPath(new URL("../../src", import.meta.url));
@@ -14,6 +15,7 @@ const tsConfigPath = fileURLToPath(new URL("../../tsconfig.json", import.meta.ur
 export default defineConfig({
   title: "Goose UI",
   description: "Goose UI docs",
+  buildEnd: fixCssLayerOrder,
   vite: {
     resolve: {
       alias: {
