@@ -29,7 +29,7 @@ const { dialogState, bindings } = useDialogForm({
         <GButton v-bind="binding"> Open Dialog </GButton>
       </template>
 
-      <template #default="{ cancelBinding }">
+      <template #default="{ closeBinding }">
         <form v-bind="bindings.form" class="card flex flex-col gap-4">
           <h2 class="text-lg font-bold">Edit Profile</h2>
 
@@ -44,7 +44,7 @@ const { dialogState, bindings } = useDialogForm({
           </label>
 
           <div class="flex justify-end gap-2">
-            <GButton v-bind="cancelBinding"> Close </GButton>
+            <GButton v-bind="closeBinding"> Close </GButton>
 
             <GButton type="submit" variant="primary" :loading="loading" :disabled="loading">
               Save

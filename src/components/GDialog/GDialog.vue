@@ -47,7 +47,7 @@ const activatorBinding = computed(() => ({
   command: "show-modal",
 }));
 
-const cancelBinding = computed(() => ({
+const closeBinding = computed(() => ({
   commandfor: id.value,
   command: "request-close",
   type: "button" as const,
@@ -72,7 +72,7 @@ defineExpose({
     @close="emit('close', $event)"
     :closedby="props.closedby"
   >
-    <slot :cancelBinding="cancelBinding"></slot>
+    <slot :closeBinding="closeBinding"></slot>
   </dialog>
 </template>
 

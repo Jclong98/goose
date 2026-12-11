@@ -1,4 +1,6 @@
-<script lang="ts" setup></script>
+<script setup lang="ts">
+import { GButton, GCard, GDialog } from "@/components";
+</script>
 
 <template>
   <div class="flex gap-2">
@@ -8,14 +10,22 @@
         <GButton v-bind="binding">none</GButton>
       </template>
 
-      <template #default="{ cancelBinding }">
-        <div class="card">
-          <p>This dialog can only be closed by clicking the close button or by using javascript.</p>
+      <template #default="{ closeBinding }">
+        <GCard class="rounded-lg border" is="article">
+          <GCard variant="info" class="px-4 py-2" is="header">
+            <span class="text-xl">Closedby: none</span>
+          </GCard>
 
-          <div>
-            <GButton v-bind="cancelBinding">close</GButton>
-          </div>
-        </div>
+          <GCard class="gap-2 overflow-auto px-4 py-2">
+            <p>
+              This dialog can only be closed by clicking the close button or by using javascript.
+            </p>
+          </GCard>
+
+          <GCard class="flex-row justify-end gap-2 border-t p-2" is="footer">
+            <GButton v-bind="closeBinding">Close</GButton>
+          </GCard>
+        </GCard>
       </template>
     </GDialog>
 
@@ -25,17 +35,23 @@
         <GButton v-bind="binding">close-request</GButton>
       </template>
 
-      <template #default="{ cancelBinding }">
-        <div class="card">
-          <p>
-            This dialog can be closed by clicking the close button, by using javascript, or by
-            pressing escape/back on mobile.
-          </p>
+      <template #default="{ closeBinding }">
+        <GCard class="rounded-lg border" is="article">
+          <GCard variant="info" class="px-4 py-2" is="header">
+            <span class="text-xl">Closedby: close-request</span>
+          </GCard>
 
-          <div>
-            <GButton v-bind="cancelBinding">close</GButton>
-          </div>
-        </div>
+          <GCard class="gap-2 overflow-auto px-4 py-2">
+            <p>
+              This dialog can be closed by clicking the close button, by using javascript, or by
+              pressing escape/back on mobile.
+            </p>
+          </GCard>
+
+          <GCard class="flex-row justify-end gap-2 border-t p-2" is="footer">
+            <GButton v-bind="closeBinding">Close</GButton>
+          </GCard>
+        </GCard>
       </template>
     </GDialog>
 
@@ -45,17 +61,23 @@
         <GButton v-bind="binding">any</GButton>
       </template>
 
-      <template #default="{ cancelBinding }">
-        <div class="card">
-          <p>
-            This dialog can be closed by clicking the close button, by using javascript, by pressing
-            escape/back on mobile, or by clicking outside the dialog.
-          </p>
+      <template #default="{ closeBinding }">
+        <GCard class="rounded-lg border" is="article">
+          <GCard variant="info" class="px-4 py-2" is="header">
+            <span class="text-xl">Closedby: any</span>
+          </GCard>
 
-          <div>
-            <GButton v-bind="cancelBinding">close</GButton>
-          </div>
-        </div>
+          <GCard class="gap-2 overflow-auto px-4 py-2">
+            <p>
+              This dialog can be closed by clicking the close button, by using javascript, by
+              pressing escape/back on mobile, or by clicking outside the dialog.
+            </p>
+          </GCard>
+
+          <GCard class="flex-row justify-end gap-2 border-t p-2" is="footer">
+            <GButton v-bind="closeBinding">Close</GButton>
+          </GCard>
+        </GCard>
       </template>
     </GDialog>
   </div>
