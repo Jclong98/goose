@@ -13,19 +13,11 @@ export class UnsupportedHighlightApiError extends Error {
 }
 
 function normalizeSelectors(selectors: readonly string[] | null | undefined): string[] {
-  return (selectors ?? [])
-    .map((selector) => selector.trim())
-    .filter((selector) => selector.length > 0);
+  return (selectors ?? []).map((s) => s.trim()).filter(Boolean);
 }
 
 function checkHasHighlightSupport() {
-  const hasSupport =
-    typeof CSS !== "undefined" &&
-    "highlights" in CSS &&
-    typeof CSS.highlights !== "undefined" &&
-    typeof Highlight !== "undefined";
-
-  if (!hasSupport) {
+  if (typeof CSS?.highlights === "undefined" || typeof Highlight === "undefined") {
     throw new UnsupportedHighlightApiError();
   }
 }
@@ -33,34 +25,30 @@ function checkHasHighlightSupport() {
 /** Collects all text nodes under `root` in document order. */
 function collectTextNodes(root: Node, exclude: string[]): Node[] {
   const nodes: Node[] = [];
-  const ownerDocument = root.ownerDocument ?? document;
-  const walker = ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT, (node) => {
-    // Fast path: when there are no exclusion selectors, accept all text nodes.
-    if (exclude.length === 0) return NodeFilter.FILTER_ACCEPT;
+  const walker = (root.ownerDocument ?? document).createTreeWalker(
+    root,
+    NodeFilter.SHOW_TEXT,
+    (node) => {
+      // Text nodes without an element parent (detached/edge cases) are kept
+      // so we don't drop valid content from the searchable text stream.
+      const parent = node.parentElement;
+      if (!parent) return NodeFilter.FILTER_ACCEPT;
 
-    // Detached/edge-case text nodes without an element parent are kept so we
-    // don't accidentally drop valid content from the searchable text stream.
-    const parent = node.parentElement;
-    if (!parent) return NodeFilter.FILTER_ACCEPT;
+      const isExcluded = exclude.some((selector) => {
+        try {
+          return parent.closest(selector) !== null;
+        } catch {
+          // Invalid selectors should not break highlighting; ignore and continue.
+          return false;
+        }
+      });
 
-    for (const selector of exclude) {
-      try {
-        // If any ancestor matches an excluded selector, reject this text node.
-        // `FILTER_REJECT` removes this node from the traversal result.
-        if (parent.closest(selector)) return NodeFilter.FILTER_REJECT;
-      } catch {
-        // Invalid selectors should not break highlighting; ignore and continue.
-        continue;
-      }
-    }
+      return isExcluded ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    },
+  );
 
-    return NodeFilter.FILTER_ACCEPT;
-  });
-  let node = walker.nextNode();
-  while (node) {
-    nodes.push(node);
-    node = walker.nextNode();
-  }
+  let node;
+  while ((node = walker.nextNode())) nodes.push(node);
   return nodes;
 }
 
@@ -69,12 +57,9 @@ function collectTextNodes(root: Node, exclude: string[]): Node[] {
  * Each index in the returned array corresponds to a character in the combined
  * text and points back to the source node and its local offset.
  */
-function buildNodeMap(textNodes: Node[]): {
-  map: NodePosition[];
-  text: string;
-} {
-  const map: NodePosition[] = [];
+function buildNodeMap(textNodes: Node[]) {
   let text = "";
+  const map: NodePosition[] = [];
   for (const node of textNodes) {
     const content = node.textContent ?? "";
     for (let i = 0; i < content.length; i++) {
@@ -90,19 +75,17 @@ function buildNodeMap(textNodes: Node[]): {
  * returns a `Range` for each match. Ranges may span element boundaries.
  */
 function findRanges(query: string, map: NodePosition[], text: string): Range[] {
-  const lower = text.toLowerCase();
+  const lowerText = text.toLowerCase();
   const ranges: Range[] = [];
-  let pos = 0;
-  while (pos < lower.length) {
-    const index = lower.indexOf(query, pos);
-    if (index === -1) break;
-    const start = map[index]!;
-    const end = map[index + query.length - 1]!;
+  let pos;
+  while ((pos = lowerText.indexOf(query, pos)) !== -1) {
+    const start = map[pos]!;
+    const end = map[pos + query.length - 1]!;
     const range = start.node.ownerDocument?.createRange() ?? new Range();
     range.setStart(start.node, start.offset);
     range.setEnd(end.node, end.offset + 1);
     ranges.push(range);
-    pos = index + query.length;
+    pos += query.length;
   }
   return ranges;
 }
@@ -152,44 +135,36 @@ export function useHighlight(
    */
   const highlight = (queryInput?: MaybeRefOrGetter<string>) => {
     const el = unrefElement(target);
-    if (!el) {
-      clearHighlight();
-      return;
-    }
-
     const rawQuery = queryInput === undefined ? toValue(search) : toValue(queryInput);
     const query = rawQuery.trim().toLowerCase();
-    if (!query) {
+
+    if (!el || !query) {
       clearHighlight();
       return;
     }
 
-    const excludeSelectors = toValue(exclude);
-    const normalizedExclude = normalizeSelectors(excludeSelectors);
-
-    const textNodes = collectTextNodes(el, normalizedExclude);
+    const textNodes = collectTextNodes(el, normalizeSelectors(toValue(exclude)));
     const { map, text } = buildNodeMap(textNodes);
     const ranges = findRanges(query, map, text);
 
-    if (ranges.length === 0) {
-      CSS.highlights.delete(cssHighlightKey);
-    } else {
+    if (ranges.length > 0) {
       CSS.highlights.set(cssHighlightKey, new Highlight(...ranges));
+    } else {
+      clearHighlight();
     }
     matchCount.value = ranges.length;
   };
 
   if (!manual) {
     const stop = watch(
-      () => {
-        const searchValue = toValue(search);
-        // Flatten selectors into a stable primitive so the watcher reacts to
-        // in-place array content/order changes without requiring deep watch.
-        const excludeSelectors = normalizeSelectors(toValue(exclude)).join("\u0000");
-        const targetElement = unrefElement(target);
-        return { excludeSelectors, searchValue, targetElement };
-      },
-      ({ searchValue }) => highlight(searchValue),
+      // Flatten selectors into a stable primitive so the watcher reacts to
+      // in-place array content/order changes without requiring deep watch.
+      () => ({
+        search: toValue(search),
+        exclude: normalizeSelectors(toValue(exclude)).join("\u0000"),
+        target: unrefElement(target),
+      }),
+      ({ search }) => highlight(search),
       { immediate },
     );
 
