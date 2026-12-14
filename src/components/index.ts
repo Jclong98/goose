@@ -3,6 +3,7 @@ export * from "./GCard";
 export * from "./GDialog";
 export * from "./GDrawer";
 export * from "./GGraph";
+export * from "./GNumber";
 export * from "./GPopover";
 export * from "./GSegmentedControl";
 export * from "./GSelect";
