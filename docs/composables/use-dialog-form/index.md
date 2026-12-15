@@ -1,7 +1,7 @@
 ---
 prev:
-  text: "GGraph"
-  link: "/components/graph"
+  text: "GTimeline"
+  link: "/components/timeline"
 next:
   text: "useHighlight"
   link: "/composables/use-highlight"

@@ -3,8 +3,8 @@ prev:
   text: "GTabs"
   link: "/components/tabs"
 next:
-  text: "GSelect"
-  link: "/components/select"
+  text: "useDialogForm"
+  link: "/composables/use-dialog-form"
 ---
 
 <script setup>

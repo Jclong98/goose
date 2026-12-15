@@ -1,7 +1,7 @@
 ---
 prev:
-  text: "GSegmentedControl"
-  link: "/components/segmented-control"
+  text: "GSelect"
+  link: "/components/select"
 next:
   text: "GTabs"
   link: "/components/tabs"

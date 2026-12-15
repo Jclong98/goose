@@ -1,10 +1,10 @@
 ---
 prev:
-  text: "GTimeline"
-  link: "/components/timeline"
+  text: "GSegmentedControl"
+  link: "/components/segmented-control"
 next:
-  text: "GGraph"
-  link: "/components/graph"
+  text: "GTable"
+  link: "/components/table"
 ---
 
 <script setup>

@@ -1,10 +1,10 @@
 ---
 prev:
-  text: "GDrawer"
-  link: "/components/drawer"
+  text: "GPopover"
+  link: "/components/popover"
 next:
-  text: "GTable"
-  link: "/components/table"
+  text: "GSelect"
+  link: "/components/select"
 ---
 
 <script setup>

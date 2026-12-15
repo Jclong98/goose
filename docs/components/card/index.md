@@ -3,8 +3,8 @@ prev:
   text: "GButton"
   link: "/components/button"
 next:
-  text: "GPopover"
-  link: "/components/popover"
+  text: "GDialog"
+  link: "/components/dialog"
 ---
 
 <script setup>

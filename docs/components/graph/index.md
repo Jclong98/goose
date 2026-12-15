@@ -1,10 +1,10 @@
 ---
 prev:
-  text: "GSelect"
-  link: "/components/select"
+  text: "GDrawer"
+  link: "/components/drawer"
 next:
-  text: "useDialogForm"
-  link: "/composables/use-dialog-form"
+  text: "GNumber"
+  link: "/components/number"
 ---
 
 <script setup>

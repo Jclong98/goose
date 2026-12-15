@@ -1,10 +1,10 @@
 ---
 prev:
-  text: "GCard"
-  link: "/components/card"
+  text: "GNumber"
+  link: "/components/number"
 next:
-  text: "GDialog"
-  link: "/components/dialog"
+  text: "GSegmentedControl"
+  link: "/components/segmented-control"
 ---
 
 <script setup>

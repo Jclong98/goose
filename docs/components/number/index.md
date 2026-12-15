@@ -1,10 +1,10 @@
 ---
 prev:
-  text: ""
-  link: "/components/"
+  text: "GGraph"
+  link: "/components/graph"
 next:
-  text: ""
-  link: "/components/"
+  text: "GPopover"
+  link: "/components/popover"
 ---
 
 <script setup>

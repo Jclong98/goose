@@ -1,7 +1,7 @@
 ---
 prev:
-  text: "GPopover"
-  link: "/components/popover"
+  text: "GCard"
+  link: "/components/card"
 next:
   text: "GDrawer"
   link: "/components/drawer"

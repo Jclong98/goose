@@ -3,8 +3,8 @@ prev:
   text: "GDialog"
   link: "/components/dialog"
 next:
-  text: "GSegmentedControl"
-  link: "/components/segmented-control"
+  text: "GGraph"
+  link: "/components/graph"
 ---
 
 <script setup>
