@@ -67,6 +67,7 @@ export default defineConfig({
             { text: "GTimeline", link: "/components/timeline/index" },
             { text: "GSelect", link: "/components/select/index" },
             { text: "GGraph", link: "/components/graph/index" },
+            { text: "GNumber", link: "/components/number/index" },
           ],
         },
         {
