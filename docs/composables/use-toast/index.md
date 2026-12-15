@@ -12,6 +12,7 @@ import BasicUsage from './BasicUsage.vue'
 import DifferentAnchors from './DifferentAnchors.vue'
 import CustomContent from './CustomContent.vue'
 import Duration from './Duration.vue'
+import Variants from './Variants.vue'
 </script>
 
 # useToast
@@ -38,6 +39,13 @@ import Duration from './Duration.vue'
 
 <!-- example -->
 <CustomContent />
+
+## Variants
+
+Toasts are `GCard`s, so they take any `GCardVariant`.
+
+<!-- example -->
+<Variants />
 
 ## Duration
 

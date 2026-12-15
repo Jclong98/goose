@@ -61,17 +61,16 @@ defineExpose({ show, remove });
     bottom: calc(anchor(bottom) + 1em);
     left: anchor(center);
     translate: -50% 0;
-  }
 
-  /* GCard owns the surface, border and text colors; the toast only owns layout. */
-  .g-toast {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    padding: 0.5em 1em;
-    border-radius: 4px;
-    border-width: 1px;
-    border-style: solid;
+    & .g-toast {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.5em 1em;
+      border-radius: 4px;
+      border-width: 1px;
+      border-style: solid;
+    }
   }
 }
 </style>
