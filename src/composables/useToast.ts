@@ -1,17 +1,11 @@
 import { tryOnScopeDispose } from "@vueuse/core";
-import type { Component } from "vue";
 import { createApp } from "vue";
 import GToastContainer from "../components/GToastContainer/GToastContainer.vue";
-
-interface ShowToastOptions {
-  duration?: number;
-  id?: string;
-}
-
-interface ShowToastReturn {
-  id: string;
-  close: () => void;
-}
+import type {
+  ShowToastContent,
+  ShowToastOptions,
+  ShowToastReturn,
+} from "../components/GToastContainer/types.ts";
 
 /**
  * map of container names to their dom elements.
@@ -31,7 +25,7 @@ function getOrCreateContainer(anchorName: string): Element {
 }
 
 export function useToast(anchorName: string = "--g-toast-anchor"): {
-  show: (content: string | Component, options?: ShowToastOptions) => ShowToastReturn;
+  show: (content: ShowToastContent, options?: ShowToastOptions) => ShowToastReturn;
   remove: (id: string) => void;
   cleanup: () => void;
 } {

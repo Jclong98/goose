@@ -1,5 +1,7 @@
 <script lang="ts" setup>
-import { inject, ref, type Component } from "vue";
+import { inject, ref } from "vue";
+import { GCard, type GCardVariant } from "../GCard";
+import type { ShowToastContent, ShowToastOptions, ShowToastReturn } from "./types";
 
 const props = defineProps<{
   anchorName: string;
@@ -7,29 +9,26 @@ const props = defineProps<{
 
 const containers = inject<Map<string, Element>>("containers", new Map());
 
-const toasts = ref<{ id: string; content: string | Component }[]>([]);
+interface Toast {
+  id: string;
+  content: ShowToastContent;
+  /** Left undefined so GCard applies its own default variant. */
+  variant?: GCardVariant;
+}
+
+const toasts = ref<Toast[]>([]);
 
 function remove(id: string) {
   toasts.value = toasts.value.filter((toast) => toast.id !== id);
 }
 
-interface ShowToastOptions {
-  duration?: number;
-  id?: string;
-}
-
-interface ShowToastReturn {
-  id: string;
-  close: () => void;
-}
-
-function show(content: string | Component, options?: ShowToastOptions): ShowToastReturn {
-  const { duration = 3000, id = crypto.randomUUID() } = options || {};
+function show(content: ShowToastContent, options?: ShowToastOptions): ShowToastReturn {
+  const { duration = 3000, id = crypto.randomUUID(), variant } = options || {};
 
   const container = containers.get(props.anchorName);
   if (!container) throw new Error(`Toast container for anchor "${props.anchorName}" not found.`);
 
-  toasts.value.push({ id, content });
+  toasts.value.push({ id, content, variant });
 
   if (duration > 0) {
     setTimeout(() => remove(id), duration);
@@ -43,10 +42,10 @@ defineExpose({ show, remove });
 
 <template>
   <div class="g-toast-container">
-    <div class="g-toast" v-for="toast in toasts" :key="toast.id">
+    <GCard v-for="toast in toasts" :key="toast.id" class="g-toast" :variant="toast.variant">
       <template v-if="typeof toast.content === 'string'">{{ toast.content }}</template>
-      <component v-else :is="toast.content" class="g-toast" />
-    </div>
+      <component v-else :is="toast.content" />
+    </GCard>
   </div>
 </template>
 
@@ -64,21 +63,15 @@ defineExpose({ show, remove });
     translate: -50% 0;
   }
 
+  /* GCard owns the surface, border and text colors; the toast only owns layout. */
   .g-toast {
     display: flex;
     align-items: center;
-    border-radius: 4px;
     gap: 0.5em;
-    background-color: var(--color-zinc-100);
-    color: black;
-    border: 1px solid var(--color-zinc-300);
     padding: 0.5em 1em;
-  }
-
-  .dark .g-toast {
-    background-color: var(--color-zinc-800);
-    color: white;
-    border: 1px solid var(--color-zinc-600);
+    border-radius: 4px;
+    border-width: 1px;
+    border-style: solid;
   }
 }
 </style>
