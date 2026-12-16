@@ -12,7 +12,7 @@
       </p>
     </GCard>
 
-    <GCard variant="surface-2" class="flex-row justify-end gap-2 border-t p-2" is="footer">
+    <GCard class="flex-row justify-end gap-2 border-t p-2" is="footer">
       <GButton>Cancel</GButton>
       <GButton variant="primary">OK</GButton>
     </GCard>
