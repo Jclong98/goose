@@ -17,9 +17,11 @@ import { GButton, GCard, GDialog } from "@/components";
           </GCard>
 
           <GCard class="gap-2 overflow-auto px-4 py-2">
-            <p>
-              This dialog can only be closed by clicking the close button or by using javascript.
-            </p>
+            <p>This dialog can only be closed by the following:</p>
+            <ul class="list-disc pl-6">
+              <li>close button</li>
+              <li>javascript</li>
+            </ul>
           </GCard>
 
           <GCard class="flex-row justify-end gap-2 border-t p-2" is="footer">
@@ -42,10 +44,12 @@ import { GButton, GCard, GDialog } from "@/components";
           </GCard>
 
           <GCard class="gap-2 overflow-auto px-4 py-2">
-            <p>
-              This dialog can be closed by clicking the close button, by using javascript, or by
-              pressing escape/back on mobile.
-            </p>
+            <p>This dialog can be closed by the following:</p>
+            <ul class="list-disc pl-6">
+              <li>close button</li>
+              <li>javascript</li>
+              <li>escape/back</li>
+            </ul>
           </GCard>
 
           <GCard class="flex-row justify-end gap-2 border-t p-2" is="footer">
@@ -68,10 +72,13 @@ import { GButton, GCard, GDialog } from "@/components";
           </GCard>
 
           <GCard class="gap-2 overflow-auto px-4 py-2">
-            <p>
-              This dialog can be closed by clicking the close button, by using javascript, by
-              pressing escape/back on mobile, or by clicking outside the dialog.
-            </p>
+            <p>This dialog can be closed by the following:</p>
+            <ul class="list-disc pl-6">
+              <li>close button</li>
+              <li>javascript</li>
+              <li>escape/back</li>
+              <li>clicking outside</li>
+            </ul>
           </GCard>
 
           <GCard class="flex-row justify-end gap-2 border-t p-2" is="footer">
