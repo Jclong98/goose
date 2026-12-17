@@ -100,6 +100,7 @@ const showCode = ref(false);
 
   & > * {
     margin: 0 !important;
+    border-radius: 0 !important;
   }
 }
 </style>
