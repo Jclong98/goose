@@ -34,6 +34,8 @@ const props = withDefaults(
     --background: var(--color-surface-1);
     --border: var(--color-border-surface-1);
     --color: var(--color-on-surface-1);
+    --background-hover: var(--color-surface-1-hover);
+    --background-active: var(--color-surface-1-active);
 
     background: var(--background);
     border-color: var(--border);
@@ -41,11 +43,11 @@ const props = withDefaults(
 
     &.--interactive {
       &:hover {
-        --background: var(--color-surface-1-hover);
+        background: var(--background-hover);
       }
 
       &:active {
-        --background: var(--color-surface-1-active);
+        background: var(--background-active);
       }
     }
 
@@ -53,96 +55,48 @@ const props = withDefaults(
       --background: var(--color-surface-2);
       --border: var(--color-border-surface-2);
       --color: var(--color-on-surface-2);
-
-      &.--interactive {
-        &:hover {
-          --background: var(--color-surface-2-hover);
-        }
-
-        &:active {
-          --background: var(--color-surface-2-active);
-        }
-      }
+      --background-hover: var(--color-surface-2-hover);
+      --background-active: var(--color-surface-2-active);
     }
 
     &.--surface-3 {
       --background: var(--color-surface-3);
       --border: var(--color-border-surface-3);
       --color: var(--color-on-surface-3);
-
-      &.--interactive {
-        &:hover {
-          --background: var(--color-surface-3-hover);
-        }
-
-        &:active {
-          --background: var(--color-surface-3-active);
-        }
-      }
+      --background-hover: var(--color-surface-3-hover);
+      --background-active: var(--color-surface-3-active);
     }
 
     &.--success {
       --background: var(--color-surface-success);
       --border: var(--color-border-success);
       --color: var(--color-on-success);
-
-      &.--interactive {
-        &:hover {
-          --background: var(--color-surface-success-hover);
-        }
-
-        &:active {
-          --background: var(--color-surface-success-active);
-        }
-      }
+      --background-hover: var(--color-surface-success-hover);
+      --background-active: var(--color-surface-success-active);
     }
 
     &.--danger {
       --background: var(--color-surface-danger);
       --border: var(--color-border-danger);
       --color: var(--color-on-danger);
-
-      &.--interactive {
-        &:hover {
-          --background: var(--color-surface-danger-hover);
-        }
-
-        &:active {
-          --background: var(--color-surface-danger-active);
-        }
-      }
+      --background-hover: var(--color-surface-danger-hover);
+      --background-active: var(--color-surface-danger-active);
     }
 
     &.--warning {
       --background: var(--color-surface-warning);
       --border: var(--color-border-warning);
       --color: var(--color-on-warning);
-
-      &.--interactive {
-        &:hover {
-          --background: var(--color-surface-warning-hover);
-        }
-
-        &:active {
-          --background: var(--color-surface-warning-active);
-        }
-      }
+      --background-hover: var(--color-surface-warning-hover);
+      --background-active: var(--color-surface-warning-active);
     }
 
     &.--info {
       --background: var(--color-surface-info);
       --border: var(--color-border-info);
       --color: var(--color-on-info);
-
-      &.--interactive {
-        &:hover {
-          --background: var(--color-surface-info-hover);
-        }
-
-        &:active {
-          --background: var(--color-surface-info-active);
-        }
-      }
+      --background-hover: var(--color-surface-info-hover);
+      --background-active: var(--color-surface-info-active);
     }
   }
 }
