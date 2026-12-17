@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 
+import GCard from "@/components/GCard/GCard.vue";
 import { useDialogForm } from "@/composables/useDialogForm";
 
 const data = ref<{ name: string; age: number }>({
@@ -30,27 +31,41 @@ const { dialogState, bindings } = useDialogForm({
       </template>
 
       <template #default="{ closeBinding }">
-        <form v-bind="bindings.form" class="card flex flex-col gap-4">
-          <h2 class="text-lg font-bold">Edit Profile</h2>
+        <GCard class="rounded border">
+          <GCard variant="surface-2" class="border-b px-4 py-2">
+            <h2 class="text-lg font-semibold">Edit Profile</h2>
+          </GCard>
 
-          <label>
-            Name:
-            <input v-model="dialogState.name" class="ml-2 rounded border px-2 py-1" type="text" />
-          </label>
+          <form v-bind="bindings.form" class="card flex flex-col gap-4 p-4" id="my-form">
+            <label>
+              Name:
+              <input v-model="dialogState.name" class="ml-2 rounded border px-2 py-1" type="text" />
+            </label>
 
-          <label>
-            Age:
-            <input v-model="dialogState.age" class="ml-2 rounded border px-2 py-1" type="number" />
-          </label>
+            <label>
+              Age:
+              <input
+                v-model="dialogState.age"
+                class="ml-2 rounded border px-2 py-1"
+                type="number"
+              />
+            </label>
+          </form>
 
-          <div class="flex justify-end gap-2">
+          <GCard class="flex flex-row justify-end gap-2 border-t px-4 py-2">
             <GButton v-bind="closeBinding"> Close </GButton>
 
-            <GButton type="submit" variant="primary" :loading="loading" :disabled="loading">
+            <GButton
+              form="my-form"
+              type="submit"
+              variant="primary"
+              :loading="loading"
+              :disabled="loading"
+            >
               Save
             </GButton>
-          </div>
-        </form>
+          </GCard>
+        </GCard>
       </template>
     </GDialog>
   </div>
