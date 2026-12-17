@@ -42,7 +42,7 @@ const showCode = ref(false);
     </div>
 
     <!-- code block -->
-    <div v-if="showCode" class="code-block">
+    <div class="code-block" :class="{ open: showCode }">
       <slot name="code" />
     </div>
   </div>
@@ -90,17 +90,16 @@ const showCode = ref(false);
 /* the only thing that should ever be in here is code so !important should be okay */
 .code-block {
   interpolate-size: allow-keywords;
-
+  overflow: hidden;
   transition: height 0.2s ease;
+  height: 0;
 
-  height: auto;
+  &.open {
+    height: auto;
+  }
 
   & > * {
     margin: 0 !important;
-  }
-
-  @starting-style {
-    height: 0;
   }
 }
 </style>
