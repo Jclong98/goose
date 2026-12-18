@@ -4,7 +4,7 @@ import "./GButton.css";
 import type { RouterLinkProps } from "vue-router";
 import { RouterLink } from "vue-router";
 import LoadingThrobber from "./LoadingThrobber.vue";
-import type { GButtonVariant } from "./types.ts";
+import type { GButtonVariant } from "./types";
 
 const props = withDefaults(
   defineProps<

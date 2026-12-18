@@ -51,12 +51,16 @@ const sfcOptions = computed(() => ({
   template: { isProd: productionMode.value },
 }));
 
+// @vue/repl's bundled Vue language service is built against TypeScript ~5.9;
+// the default "latest" would load TS 6.x from the CDN and silently break
+// template type-checking and completions, so pin a compatible version.
 const store = useStore(
   {
     builtinImportMap,
     vueVersion,
     dependencyVersion,
     sfcOptions,
+    typescriptVersion: ref("5.9.3"),
     template: ref({ welcomeSFC }),
   },
   location.hash,

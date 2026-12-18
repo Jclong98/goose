@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import "./GButton.css";
 import LoadingThrobber from "./LoadingThrobber.vue";
-import type { GButtonVariant } from "./types.ts";
+import type { GButtonVariant } from "./types";
 
 const props = withDefaults(
   defineProps<{
