@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { GSegmentedControl } from "@/components";
 
 const value = ref("week");
 const items = [

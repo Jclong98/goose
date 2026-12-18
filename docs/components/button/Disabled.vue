@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { ref } from "vue";
+import { GButton } from "@/components";
 
 const disabledState = ref<boolean | "lite" | undefined>(true);
 

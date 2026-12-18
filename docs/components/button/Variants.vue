@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { GButton } from "@/components";
+</script>
+
 <template>
   <div class="flex flex-wrap gap-2">
     <GButton variant="primary">Primary</GButton>

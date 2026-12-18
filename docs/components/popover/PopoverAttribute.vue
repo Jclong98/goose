@@ -1,4 +1,6 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import { GButton, GCard, GPopover } from "@/components";
+</script>
 
 <template>
   <div class="flex flex-wrap gap-2">

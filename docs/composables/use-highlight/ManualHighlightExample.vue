@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useHighlight } from "@/composables/useHighlight";
 import { ref } from "vue";
+import { GButton } from "@/components";
 
 const container = ref<HTMLElement | null>(null);
 const query = ref("fox");

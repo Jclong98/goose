@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { GCard } from "@/components";
+</script>
+
 <template>
   <div class="flex flex-wrap gap-2 overflow-auto">
     <!-- surface 1 -->

@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { GButton, GCard, GPopover } from "@/components";
+</script>
+
 <template>
   <GPopover class="mt-1">
     <template #activator="{ binding }">

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { GTab, GTabPanel, GTabPanels, GTabs } from "@/components";
 import { ref } from "vue";
+import { GCard } from "@/components";
 
 const selected = ref("tab-1");
 </script>

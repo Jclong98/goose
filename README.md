@@ -103,7 +103,13 @@ pnpm docs:dev # Start the VitePress docs dev server
 ### Playground
 
 `playground/` is a standalone Vite app (modeled on Vue's SFC playground) for trying out
-`@jclong98/goose` in the browser
+`@jclong98/goose` in the browser. The preview compiles SFCs in a sandboxed iframe against
+the **published** package from esm.sh.
+
+Examples come from `docs/`: a Vite plugin rewrites the demo components' imports onto the
+published package and serves them in the playground's dropdown. Docs pages link to the
+playground with the demo source embedded as the same serialized state the Share button
+puts in `location.hash`, so a link opens the playground with the demo loaded.
 
 ```sh
 pnpm playground:dev     # dev server

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { GCard, GTable } from "@/components";
 const columns = [
   { key: "name", title: "Name" },
   { key: "role", title: "Role", width: "1fr" },

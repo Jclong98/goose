@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { GButton, GCard, GPopover } from "@/components";
+</script>
+
 <template>
   <div class="flex gap-2">
     <GPopover class="mt-1">

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { GButton } from "@/components";
 import { useToast } from "@/composables/useToast";
+import { GCard } from "@/components";
 
 const leftToast = useToast("--left");
 const rightToast = useToast("--right");

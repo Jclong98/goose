@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { GTable } from "@/components";
 const columns = [
   { key: "name", title: "Name", width: "1fr" },
   { key: "role", title: "Role", width: "140px" },

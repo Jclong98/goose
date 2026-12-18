@@ -11,6 +11,16 @@ const docsDir = fileURLToPath(new URL("..", import.meta.url));
 const componentsDir = fileURLToPath(new URL("../../src/components", import.meta.url));
 const tsConfigPath = fileURLToPath(new URL("../../tsconfig.json", import.meta.url));
 
+// Base URL of the Goose Playground for the per-demo "Open in Playground"
+// buttons. Defaults to the local dev server in `vitepress dev`; set
+// GOOSE_PLAYGROUND_URL for deployed docs. Kept as a separate typed object
+// because VitePress's DefaultTheme type has no such key yet.
+const playgroundThemeConfig: { playgroundUrl?: string } = {
+  playgroundUrl:
+    process.env.GOOSE_PLAYGROUND_URL ??
+    (process.argv.slice(2).includes("dev") ? "http://localhost:5199" : undefined),
+};
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: "Goose UI",
@@ -34,6 +44,12 @@ export default defineConfig({
     ],
   },
   themeConfig: {
+    // Base URL of the Goose Playground for the per-demo "Open in
+    // Playground" buttons. Defaults to the local dev server in `vitepress dev`;
+    // set GOOSE_PLAYGROUND_URL for deployed docs. Spread (rather than inlined)
+    // because VitePress's DefaultTheme type has no such key yet.
+    ...playgroundThemeConfig,
+
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: "Guide", link: "/guide/index" },

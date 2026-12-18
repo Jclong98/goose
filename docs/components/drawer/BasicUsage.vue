@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { GButton, GCard, GDrawer } from "@/components";
+</script>
+
 <template>
   <div
     class="grid h-96 place-content-center rounded-lg border border-(--vp-c-divider)"

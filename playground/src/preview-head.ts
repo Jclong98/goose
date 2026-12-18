@@ -18,6 +18,9 @@ export function previewHeadHTML(gooseVersion: string): string {
     `<style>@layer theme, base, components, utilities;</style>`,
     `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jclong98/goose@${gooseVersion}/dist/goose.css" />`,
     `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jclong98/goose@${gooseVersion}/dist/fonts.css" />`,
+    // Docs demos style themselves with VitePress theme tokens; map the few
+    // they use onto goose's mode-aware surface tokens.
+    `<style>:root{--vp-c-bg:var(--color-surface-1);--vp-c-divider:var(--color-border-surface-1)}</style>`,
     `<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">${closeScript}`,
     `<style type="text/tailwindcss">@custom-variant dark (&:where(.dark, .dark *));</style>`,
   ].join("\n");

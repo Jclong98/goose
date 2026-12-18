@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { GButton, GPopover } from "@/components";
+import { GCard } from "@/components";
 </script>
 
 <template>

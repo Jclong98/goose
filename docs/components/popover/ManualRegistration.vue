@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { useTemplateRef } from "vue";
+import { GButton, GCard, GPopover } from "@/components";
 
 const jsPopover = useTemplateRef("jsPopover");
 </script>

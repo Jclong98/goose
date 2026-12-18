@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { TableColumn } from "@/components/GTable/types";
 import { ref } from "vue";
+import { GTable } from "@/components";
 
 type Row = {
   i: number;

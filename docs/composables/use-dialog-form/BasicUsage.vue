@@ -3,6 +3,7 @@ import { ref } from "vue";
 
 import GCard from "@/components/GCard/GCard.vue";
 import { useDialogForm } from "@/composables/useDialogForm";
+import { GButton, GDialog } from "@/components";
 
 const data = ref<{ name: string; age: number }>({
   name: "John Doe",

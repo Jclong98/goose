@@ -1,11 +1,26 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { useData } from "vitepress";
+import { computed, ref } from "vue";
 import ChevronUp from "./icons/ChevronUp.vue";
 import Code from "./icons/Code.vue";
 import GitHub from "./icons/GitHub.vue";
+import Playground from "./icons/Playground.vue";
 
-defineProps<{ sourceUrl?: string }>();
+const props = defineProps<{ sourceUrl?: string; playgroundState?: string }>();
 const showCode = ref(false);
+
+const { theme } = useData();
+
+/**
+ * Link into the playground for this demo, or null when no URL is configured.
+ * The state is the same serialized payload the playground's Share button puts
+ * in `location.hash`, so the store loads the example on startup.
+ */
+const playgroundHref = computed(() => {
+  const base = (theme.value as { playgroundUrl?: string }).playgroundUrl;
+  if (!base || !props.playgroundState) return null;
+  return `${base.replace(/\/$/, "")}#${props.playgroundState}`;
+});
 </script>
 
 <template>
@@ -26,6 +41,19 @@ const showCode = ref(false);
 
         {{ showCode ? "Hide code" : "View code" }}
       </button>
+
+      <!-- Open in playground link -->
+      <a
+        v-if="playgroundHref"
+        class="example-wrapper-playground border-l border-(--vp-c-divider)"
+        :href="playgroundHref"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Open this example in the Goose Playground"
+        aria-label="Open this example in the Goose Playground"
+      >
+        <Playground />
+      </a>
 
       <!-- GitHub source link -->
       <a
@@ -77,6 +105,24 @@ const showCode = ref(false);
   justify-content: center;
   padding: 0.5rem 0.85rem;
   color: var(--vp-c-text-2);
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+
+  &:hover {
+    color: var(--vp-c-brand-1);
+    background-color: var(--vp-c-bg-soft);
+  }
+}
+
+.example-wrapper-playground {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.8rem;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
   transition:
     color 0.15s,
     background-color 0.15s;

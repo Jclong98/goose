@@ -1,4 +1,6 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { GButton } from "@/components";
+</script>
 
 <template>
   <div class="flex flex-wrap gap-2">

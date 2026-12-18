@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { GCard } from "@/components";
 const variants = ["info", "success", "warning", "danger"] as const;
 </script>
 

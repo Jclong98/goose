@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { ref } from "vue";
+import { GSelect } from "@/components";
 
 const items = [
   { label: "One", value: 1 },

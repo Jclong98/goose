@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+import { deflateSync } from "node:zlib";
 import type { Plugin } from "vite";
+import { transformDocsSource } from "../../../playground/vite/docs-examples-plugin";
 import { githubBlobUrl } from "./github";
 
 /** Matches `import Name from './Relative/Path.vue'` inside a markdown file. */
@@ -64,6 +66,18 @@ interface Example {
   source: string;
   /** GitHub blob URL for the component file, linked from the wrapper. */
   sourceUrl: string;
+  /** Pre-filled playground state (the `#`-payload without the `#`), or undefined. */
+  playgroundState?: string;
+}
+
+/**
+ * Serialize demo files into the payload format @vue/repl's store uses for
+ * `location.hash` (`#` + base64 of zlib-compressed JSON), so a docs link
+ * opens the playground with the example loaded, exactly like the Share
+ * button. `atou` sniffs the zlib header, so Node's deflateSync is compatible.
+ */
+function playgroundStateFor(files: Record<string, string>): string {
+  return deflateSync(Buffer.from(JSON.stringify(files), "utf8"), { level: 9 }).toString("base64");
 }
 
 /**
@@ -85,10 +99,14 @@ function collectExamples(code: string, mdDir: string, repoRoot: string): Map<str
     if (!tagRe.test(code)) continue;
 
     const filePath = resolve(mdDir, relPath);
+    const source = readFileSync(filePath, "utf-8").trim();
+    const transformed = transformDocsSource(source);
     examples.set(name, {
       name,
-      source: readFileSync(filePath, "utf-8").trim(),
+      source,
       sourceUrl: githubBlobUrl(relative(repoRoot, filePath)),
+      playgroundState:
+        "code" in transformed ? playgroundStateFor({ "App.vue": transformed.code }) : undefined,
     });
   }
 
@@ -117,9 +135,10 @@ function renderWrapper(example: Example, attrs: string): string {
   // a bare space (no attributes), or ` attr="value" ` with surrounding
   // whitespace. Re-emitting it with a single leading space (when non-empty)
   // reproduces the original tag formatting, including its quirks.
+  const stateAttr = example.playgroundState ? ` playground-state="${example.playgroundState}"` : "";
   return [
     "<ClientOnly>",
-    `<ExampleWrapper source-url="${example.sourceUrl}">`,
+    `<ExampleWrapper source-url="${example.sourceUrl}"${stateAttr}>`,
     `<${example.name}${attrs ? ` ${attrs.trim()}` : ""} />`,
     "<template #code>",
     "",

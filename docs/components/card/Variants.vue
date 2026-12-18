@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { GCard } from "@/components";
+</script>
+
 <template>
   <div class="grid gap-3">
     <!-- surface 1 -->

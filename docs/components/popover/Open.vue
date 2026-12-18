@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { ref } from "vue";
+import { GButton, GCard, GPopover } from "@/components";
 
 const isOpen = ref(true);
 </script>

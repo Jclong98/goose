@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { GTimeline, GTimelineItem, type TimelineState } from "@/components";
 import { ref } from "vue";
+import { GButton } from "@/components";
 
 function randomId() {
   return Math.random().toString(36).substring(2, 9);

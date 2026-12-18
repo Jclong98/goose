@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { GButton, GCard } from "@/components";
+</script>
+
 <template>
   <GCard class="rounded-lg border" is="article">
     <GCard variant="info" class="px-4 py-2" is="header">
