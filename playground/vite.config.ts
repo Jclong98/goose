@@ -3,10 +3,8 @@ import { fileURLToPath, URL } from "node:url";
 import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vite-plus";
 
-import { docsExamplesPlugin } from "./vite/docs-examples-plugin";
-
 export default defineConfig({
-  plugins: [vue(), docsExamplesPlugin()],
+  plugins: [vue()],
   optimizeDeps: {
     // @vue/repl relies on Vite's `?worker` handling for Monaco's web workers
     // and must not be pre-bundled.

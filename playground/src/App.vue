@@ -4,7 +4,6 @@ import { version as installedVueVersion } from "vue";
 import { Repl, mergeImportMap, useStore, useVueImportMap } from "@vue/repl";
 import Monaco from "@vue/repl/monaco-editor";
 
-import { docsExamples, type DocsExample } from "virtual:goose-docs-examples";
 import { fetchGooseVersions, gooseImportMap } from "./import-map";
 import { previewHeadHTML } from "./preview-head";
 import welcomeSFC from "./welcome";
@@ -77,29 +76,6 @@ const previewOptions = computed(() => ({
 
 const useSSR = ref(false);
 
-// --- examples --------------------------------------------------------------
-
-// Deep links from the docs arrive as a serialized state in `location.hash`,
-// which `useStore` deserializes on startup — nothing to do here.
-const selectedExample = ref("");
-
-const exampleGroups = computed(() => {
-  const groups = new Map<string, DocsExample[]>();
-  for (const example of docsExamples) {
-    const list = groups.get(example.group);
-    if (list) list.push(example);
-    else groups.set(example.group, [example]);
-  }
-  return [...groups.entries()].map(([label, items]) => ({ label, items }));
-});
-
-function onExampleChange(event: Event) {
-  const slug = (event.target as HTMLSelectElement).value;
-  const example = docsExamples.find((item) => item.slug === slug);
-  if (example) void store.setFiles(example.files);
-  selectedExample.value = slug;
-}
-
 // --- theme -----------------------------------------------------------------
 
 const THEME_KEY = "goose-playground-theme";
@@ -138,18 +114,6 @@ async function copyLink() {
       </a>
 
       <div class="controls">
-        <label class="control">
-          <span>Example</span>
-          <select :value="selectedExample" @change="onExampleChange">
-            <option value="" disabled>Select a docs example…</option>
-            <optgroup v-for="group in exampleGroups" :key="group.label" :label="group.label">
-              <option v-for="example in group.items" :key="example.slug" :value="example.slug">
-                {{ example.name }}
-              </option>
-            </optgroup>
-          </select>
-        </label>
-
         <label class="control">
           <span>goose</span>
           <select v-model="gooseVersion">

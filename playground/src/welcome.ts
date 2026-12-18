@@ -15,7 +15,6 @@ import { GButton, GCard } from "@jclong98/goose";
         code and the preview updates instantly.
       </p>
       <ul>
-        <li>Pick a component example from the header dropdown</li>
         <li>Add more files with the + button in the file list</li>
         <li>Share your work with the Share button</li>
       </ul>
