@@ -42,6 +42,9 @@
   },
   "scripts": {
     "dev": "vp dev",
+    "playground:dev": "pnpm -C playground dev",
+    "playground:build": "pnpm -C playground build",
+    "playground:preview": "pnpm -C playground preview",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vp preview",
     "build-only": "vp build --mode lib",

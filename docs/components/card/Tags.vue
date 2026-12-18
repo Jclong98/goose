@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const variants = ["info", "success", "warning", "danger"] as const;
+</script>
+
 <template>
   <div class="flex flex-col gap-2">
     <ul class="flex gap-1">
@@ -14,7 +18,7 @@
 
     <ul class="flex gap-1">
       <GCard
-        v-for="variant in ['info', 'success', 'warning', 'danger']"
+        v-for="variant in variants"
         :key="variant"
         is="li"
         :variant="variant"

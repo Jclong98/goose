@@ -91,12 +91,24 @@ export default defineConfig({
 
 ```sh
 vp check      # Format, lint, and type-check (also run automatically on staged files)
-pnpm dev      # Start the playground dev server (playground/)
+pnpm dev           # Start the dev harness (dev/)
+pnpm playground:dev  # Start the SFC playground dev server (playground/)
 pnpm test     # Run tests (unit: *.spec.ts in jsdom, browser: *.b.spec.ts)
 pnpm build    # Type-check and build the library to dist/
 pnpm fmt      # Format code
 pnpm lint     # Lint with type-aware rules
 pnpm docs:dev # Start the VitePress docs dev server
+```
+
+### Playground
+
+`playground/` is a standalone Vite app (modeled on Vue's SFC playground) for trying out
+`@jclong98/goose` in the browser
+
+```sh
+pnpm playground:dev     # dev server
+pnpm playground:build   # production build
+pnpm playground:preview # preview the production build
 ```
 
 ## Releasing

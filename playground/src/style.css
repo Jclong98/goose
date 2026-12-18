@@ -1,0 +1,128 @@
+:root {
+  --pg-bg: #fff;
+  --pg-bg-soft: #f6f6f7;
+  --pg-border: #e2e2e5;
+  --pg-text: #1a1a1a;
+  --pg-text-light: #6b6b70;
+  --pg-accent: #fcd34d;
+  --pg-accent-text: #1a1a1a;
+}
+
+.dark {
+  --pg-bg: #1a1a1a;
+  --pg-bg-soft: #242424;
+  --pg-border: #383838;
+  --pg-text: #e8e8e8;
+  --pg-text-light: #a0a0a5;
+  --pg-accent-text: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+    "Helvetica Neue", sans-serif;
+  background: var(--pg-bg);
+  color: var(--pg-text);
+}
+
+.playground {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.playground header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--pg-border);
+  background: var(--pg-bg);
+}
+
+.brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand .logo {
+  font-size: 20px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.control {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--pg-text-light);
+}
+
+.control select {
+  font: inherit;
+  max-width: 220px;
+  padding: 4px 6px;
+  color: inherit;
+  background: var(--pg-bg-soft);
+  border: 1px solid var(--pg-border);
+  border-radius: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.actions button,
+.actions a {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--pg-bg-soft);
+  border: 1px solid var(--pg-border);
+  border-radius: 6px;
+}
+
+.actions button:hover,
+.actions a:hover {
+  border-color: var(--pg-text-light);
+}
+
+.actions button[aria-pressed="true"] {
+  background: var(--pg-accent);
+  border-color: var(--pg-accent);
+  color: var(--pg-accent-text);
+}
+
+.repl-container {
+  flex: 1;
+  min-height: 0;
+}

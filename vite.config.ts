@@ -18,6 +18,9 @@ export default defineConfig({
     semi: true,
   },
   lint: {
+    // Sandbox examples target the published CDN package and are verified by
+    // E2E instead; they can't type-check against repo sources.
+    ignorePatterns: ["playground/src/examples/**"],
     plugins: ["eslint", "typescript", "vue", "import", "oxc", "unicorn"],
     rules: {
       "vite-plus/prefer-vite-plus-imports": "error",
@@ -41,7 +44,7 @@ export default defineConfig({
       entryRoot: "./src",
       tsconfigPath: "./tsconfig.app.json",
       compilerOptions: { rootDir: "./src" },
-      exclude: ["**/*.spec.ts", "playground/**"],
+      exclude: ["**/*.spec.ts", "dev/**", "playground/**"],
     }),
     tailwindcss(),
     viteStaticCopy({
