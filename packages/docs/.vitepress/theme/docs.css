@@ -1,9 +1,9 @@
 @import "tailwindcss";
-@import "../../../src/assets/main.css";
-@import "../../../src/assets/fonts.css";
+@import "../../../goose/src/assets/main.css";
+@import "../../../goose/src/assets/fonts.css";
 /* Tailwind in VitePress only scans docs files by default; this adds the library component files
    to the scan graph so utility classes used inside src/components are generated for docs too. */
-@source "../../../src/components/**/*.vue";
+@source "../../../goose/src/components/**/*.vue";
 
 body {
   anchor-name: --body;

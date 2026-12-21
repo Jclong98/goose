@@ -89,40 +89,49 @@ export default defineConfig({
 
 ## Development
 
+This is a Vite+ monorepo. The root `vite.config.ts` only owns shared
+lint/format/check settings and cross-package tasks; each package keeps its
+own `vite.config.ts`.
+
+- `packages/goose` — the publishable `@jclong98/goose` library (built with `vp pack`)
+- `packages/dev` — dev harness, aliased straight at `packages/goose/src`
+- `packages/playground` — standalone SFC playground (against the published package)
+- `packages/docs` — VitePress docs
+
 ```sh
-vp check      # Format, lint, and type-check (also run automatically on staged files)
-pnpm dev           # Start the dev harness (dev/)
-pnpm playground:dev  # Start the SFC playground dev server (playground/)
-pnpm test     # Run tests (unit: *.spec.ts in jsdom, browser: *.b.spec.ts)
-pnpm build    # Type-check and build the library to dist/
-pnpm fmt      # Format code
-pnpm lint     # Lint with type-aware rules
-pnpm docs:dev # Start the VitePress docs dev server
+vp check                # Format, lint, and type-check (also run on staged files)
+vp run dev              # Start the dev harness (packages/dev)
+vp run -r test          # Run tests in every package (unit: *.spec.ts, browser: *.b.spec.ts)
+vp run -r build         # Build every package; vp -C packages/goose build packs the library
+vp run -r type-check    # Type-check every package
+vp fmt                  # Format code
+vp lint                 # Lint with type-aware rules
+vp run docs:dev         # Start the VitePress docs dev server
 ```
 
 ### Playground
 
-`playground/` is a standalone Vite app (modeled on Vue's SFC playground) for trying out
+`packages/playground/` is a standalone Vite app (modeled on Vue's SFC playground) for trying out
 `@jclong98/goose` in the browser. The preview compiles SFCs in a sandboxed iframe against
 the **published** package from esm.sh.
 
-Examples come from `docs/`: a Vite plugin rewrites the demo components' imports onto the
+Examples come from `packages/docs/`: a Vite plugin rewrites the demo components' imports onto the
 published package and serves them in the playground's dropdown. Docs pages link to the
 playground with the demo source embedded as the same serialized state the Share button
 puts in `location.hash`, so a link opens the playground with the demo loaded.
 
 ```sh
-pnpm playground:dev     # dev server
-pnpm playground:build   # production build
-pnpm playground:preview # preview the production build
+vp run playground:dev     # dev server
+vp run playground:build   # production build
+vp run playground:preview # preview the production build
 ```
 
 ## Releasing
 
-Releases are published automatically to npm by GitHub Actions when a `vX.Y.Z` tag is pushed from `main`. The tag must match the `version` in `package.json`; the workflow verifies this, then checks linting and formatting, then publishes.
+Releases are published automatically to npm by GitHub Actions when a `vX.Y.Z` tag is pushed from `main`. The tag must match the `version` in `packages/goose/package.json`; the workflow verifies this, then checks linting and formatting, then publishes.
 
 ```sh
-pnpm version patch          # Bump version, commit, and tag vX.Y.Z
+pnpm --filter @jclong98/goose version patch  # Bump version, commit, and tag vX.Y.Z
 git push origin main v0.0.7 # Push the tag to trigger the publish
 ```
 

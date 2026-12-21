@@ -23,7 +23,7 @@ jobs:
       - name: Verify tag matches package version
         run: |
           tag="${GITHUB_REF#refs/tags/v}"
-          version="$(node -p "require('./package.json').version")"
+          version="$(node -p "require('./packages/goose/package.json').version")"
           if [ "$tag" != "$version" ]; then
             echo "::error::Tag v${tag} does not match package.json version ${version}"
             exit 1
@@ -33,10 +33,10 @@ jobs:
         run: vp check
 
       - name: Run tests (unit + browser)
-        run: vp test run
+        run: vp run -r test
 
       - name: Build library
-        run: vp build
+        run: vp -C packages/goose run build
 
       - name: Publish to npm
-        run: npm publish --provenance --access public
+        run: cd packages/goose && npm publish --provenance --access public

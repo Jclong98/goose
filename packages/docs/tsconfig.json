@@ -2,11 +2,17 @@
   "extends": "@vue/tsconfig/tsconfig.dom.json",
   "compilerOptions": {
     "paths": {
-      "@/*": ["../src/*"]
+      "@/*": ["../goose/src/*"]
     },
     "types": ["vitepress/client"]
   },
-  "include": ["../env.d.ts", "./**/*.ts", "./**/*.vue", "./.vitepress/**/*.ts"],
+  "include": [
+    "../goose/env.d.ts",
+    "./**/*.ts",
+    "./**/*.vue",
+    "./.vitepress/**/*.ts",
+    "../playground/vite/**/*.ts"
+  ],
   "vueCompilerOptions": {
     "vitePressExtensions": [".md"]
   }

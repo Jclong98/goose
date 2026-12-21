@@ -32,6 +32,6 @@ jobs:
           cache: true
           run-install: true
       - name: Run tests (unit + browser)
-        run: vp test run
+        run: vp run -r test
       - name: Build library
-        run: pnpm run build
+        run: vp -C packages/goose run build

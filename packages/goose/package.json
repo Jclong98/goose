@@ -1,0 +1,87 @@
+{
+  "name": "@jclong98/goose",
+  "version": "0.3.0",
+  "private": false,
+  "description": "Lightweight components built on modern web APIs.",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jclong98/goose.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/goose.d.ts",
+      "import": "./dist/goose.js"
+    },
+    "./components": {
+      "types": "./dist/components.d.ts",
+      "import": "./dist/components.js"
+    },
+    "./composables": {
+      "types": "./dist/composables.d.ts",
+      "import": "./dist/composables.js"
+    },
+    "./directives": {
+      "types": "./dist/directives.d.ts",
+      "import": "./dist/directives.js"
+    },
+    "./integrations": {
+      "types": "./dist/integrations.d.ts",
+      "import": "./dist/integrations.js"
+    },
+    "./style.css": "./dist/goose.css",
+    "./tw-theme.css": "./dist/tw-theme.css",
+    "./fonts.css": "./dist/fonts.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vue-tsc --build && vp pack",
+    "pack": "vp pack",
+    "type-check": "vue-tsc --build",
+    "test": "vp test run",
+    "test:watch": "vp test watch",
+    "test:coverage": "vp test run --coverage"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.2.2",
+    "@tsconfig/node22": "^22.0.5",
+    "@types/node": "^25.5.0",
+    "@vitejs/plugin-vue": "^6.0.5",
+    "@vitest/browser-webdriverio": "^5.0.0",
+    "@vue/test-utils": "^2.4.6",
+    "@vue/tsconfig": "^0.9.1",
+    "@vueuse/core": "^14.2.1",
+    "globals": "^17.4.0",
+    "jsdom": "^29.0.1",
+    "oxc-minify": "^0.154.0",
+    "postcss": "^8.5.35",
+    "postcss-import": "^17.0.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.2",
+    "unimport": "^6.0.2",
+    "unplugin-vue": "^6.0.0",
+    "vite": "catalog:",
+    "vite-plugin-vue-devtools": "^8.1.1",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-vue": "^2.1.0",
+    "vue": "^3.5.31",
+    "vue-router": "^5.0.4",
+    "vue-tsc": "^3.2.6",
+    "webdriverio": "*"
+  },
+  "peerDependencies": {
+    "@vueuse/core": "^15.0.0",
+    "unimport": "^6.0.2",
+    "vue": "^3.5.31",
+    "vue-router": "^5.0.4"
+  },
+  "packageManager": "pnpm@12.21.0"
+}

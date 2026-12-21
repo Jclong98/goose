@@ -1,15 +1,34 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
-import { fileURLToPath } from "node:url";
 import Components from "unplugin-vue-components/vite";
 import { defineConfig } from "vitepress";
 import { componentMetaPlugin } from "./plugins/component-meta-plugin";
 import { fixCssLayerOrder } from "./plugins/css-layer-order";
 import { exampleWrapperPlugin } from "./plugins/example-wrapper-plugin";
 
-const srcDir = fileURLToPath(new URL("../../src", import.meta.url));
-const docsDir = fileURLToPath(new URL("..", import.meta.url));
-const componentsDir = fileURLToPath(new URL("../../src/components", import.meta.url));
-const tsConfigPath = fileURLToPath(new URL("../../tsconfig.json", import.meta.url));
+/**
+ * Resolve a path inside a sibling `packages/*` package. `import.meta.url`
+ * is unreliable here: VitePress bundles this config into
+ * `node_modules/.vite-temp/`, so relative URLs resolve against the temp
+ * file instead of this source file. `process.cwd()` is the package dir
+ * when run via `vp -C packages/docs` / root tasks, or the repo root for
+ * a manual `vitepress build packages/docs`.
+ */
+function workspacePath(...parts: string[]): string {
+  const candidates = [
+    join(process.cwd(), "..", ...parts),
+    join(process.cwd(), "packages", ...parts),
+  ];
+  return candidates.find((candidate) => existsSync(candidate)) ?? candidates[0];
+}
+
+const srcDir = workspacePath("goose", "src");
+const docsDir = process.cwd().endsWith("packages/docs")
+  ? process.cwd()
+  : join(process.cwd(), "packages", "docs");
+const componentsDir = workspacePath("goose", "src", "components");
+const tsConfigPath = workspacePath("goose", "tsconfig.app.json");
 
 // Base URL of the Goose Playground for the per-demo "Open in Playground"
 // buttons. Defaults to the local dev server in `vitepress dev`; set
@@ -105,7 +124,7 @@ export default defineConfig({
 
     socialLinks: [{ icon: "github", link: "https://github.com/jclong98/goose" }],
     editLink: {
-      pattern: "https://github.com/jclong98/goose/edit/main/docs/:path",
+      pattern: "https://github.com/jclong98/goose/edit/main/packages/docs/:path",
     },
   },
 });
