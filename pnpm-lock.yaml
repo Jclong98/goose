@@ -359,12 +359,18 @@ importers:
         specifier: ^3.5.31
         version: 3.5.31(typescript@6.0.2)
     devDependencies:
+      '@tailwindcss/vite':
+        specifier: ^4.2.2
+        version: 4.2.2(@voidzero-dev/vite-plus-core@1.2.0(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
       '@vitejs/plugin-vue':
         specifier: ^6.0.5
         version: 6.0.5(@voidzero-dev/vite-plus-core@1.2.0(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vue@3.5.31(typescript@6.0.2))
       '@vue/tsconfig':
         specifier: ^0.9.1
         version: 0.9.1(typescript@6.0.2)(vue@3.5.31(typescript@6.0.2))
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
       typescript:
         specifier: ~6.0.2
         version: 6.0.2

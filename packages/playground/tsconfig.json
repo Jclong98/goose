@@ -2,12 +2,17 @@
   "extends": "@vue/tsconfig/tsconfig.dom.json",
   // Example SFCs under src/examples run inside the REPL sandbox against the
   // published package from a CDN, so they are not type-checked here.
-  "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
-  "exclude": ["src/examples/**"],
+  "include": ["env.d.ts", "src/**/*", "src/**/*.vue", "../goose/src/**/*", "../goose/src/**/*.vue"],
+  "exclude": ["src/examples/**", "../goose/src/**/*.spec.ts", "../goose/src/**/*.b.spec.ts"],
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      // Goose sources import their own top-level barrels via `@/`, which
+      // here must resolve inside packages/goose, not this package.
+      "@/composables": ["../goose/src/composables"],
+      "@/directives": ["../goose/src/directives"],
+      "@goose/*": ["../goose/src/*"]
     }
   }
 }

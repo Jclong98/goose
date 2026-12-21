@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch, watchEffect } from "vue";
-import { version as installedVueVersion } from "vue";
 import { Repl, mergeImportMap, useStore, useVueImportMap } from "@vue/repl";
 import Monaco from "@vue/repl/monaco-editor";
+import { computed, version as installedVueVersion, onMounted, ref, watch, watchEffect } from "vue";
 
+import { GButton, GPopover, GSelect } from "@goose/components";
+
+import GCard from "@goose/components/GCard/GCard.vue";
 import { fetchGooseVersions, gooseImportMap } from "./import-map";
 import { previewHeadHTML } from "./preview-head";
 import welcomeSFC from "./welcome";
@@ -23,6 +25,11 @@ const {
 const gooseVersion = ref("latest");
 const gooseVersions = ref<string[]>([]);
 const gooseLatest = ref("");
+
+const gooseVersionItems = computed<{ label: string; value: string }[]>(() => [
+  { label: gooseLatest.value ? `latest (${gooseLatest.value})` : "latest", value: "latest" },
+  ...gooseVersions.value.map((version) => ({ label: version, value: version })),
+]);
 
 onMounted(async () => {
   try {
@@ -116,58 +123,81 @@ async function copyLink() {
       <div class="controls">
         <label class="control">
           <span>goose</span>
-          <select v-model="gooseVersion">
-            <option value="latest">latest{{ gooseLatest ? ` (${gooseLatest})` : "" }}</option>
-            <option v-for="version in gooseVersions" :key="version" :value="version">
-              {{ version }}
-            </option>
-          </select>
+          <GSelect v-model="gooseVersion" :items="gooseVersionItems" />
         </label>
       </div>
 
-      <div class="actions">
-        <button
-          type="button"
-          :aria-pressed="useSSR"
-          title="Server-render the preview with @vue/server-renderer"
-          @click="useSSR = !useSSR"
-        >
-          SSR
-        </button>
-        <button
-          type="button"
-          :aria-pressed="productionMode"
-          title="Use Vue's production builds"
-          @click="productionMode = !productionMode"
-        >
-          Prod
-        </button>
-        <button
-          type="button"
-          :title="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
-          @click="theme = theme === 'dark' ? 'light' : 'dark'"
-        >
-          {{ theme === "dark" ? "☀️" : "🌙" }}
-        </button>
-        <button type="button" title="Copy a link to this playground state" @click="copyLink">
-          {{ copied ? "Copied!" : "Share" }}
-        </button>
-        <a
-          href="https://www.npmjs.com/package/@jclong98/goose"
-          target="_blank"
-          rel="noopener"
-          title="View on npm"
-        >
-          npm
-        </a>
-        <a
-          href="https://github.com/Jclong98/goose"
-          target="_blank"
-          rel="noopener"
-          title="View on GitHub"
-        >
-          GitHub
-        </a>
+      <div class="actions ml-auto flex gap-2">
+        <GPopover class="mt-1" mode="interest" popover="hint">
+          <template #activator="{ binding }">
+            <GButton :aria-pressed="useSSR" v-bind="binding" @click="useSSR = !useSSR">
+              SSR
+            </GButton>
+          </template>
+
+          <GCard class="max-w-64 rounded border p-2 text-sm">
+            Server-render the preview with @vue/server-renderer
+          </GCard>
+        </GPopover>
+
+        <GPopover class="mt-1" mode="interest" popover="hint">
+          <template #activator="{ binding }">
+            <GButton
+              :aria-pressed="productionMode"
+              v-bind="binding"
+              @click="productionMode = !productionMode"
+            >
+              Prod
+            </GButton>
+          </template>
+
+          <GCard class="max-w-64 rounded border p-2 text-sm"> Use Vue's production builds </GCard>
+        </GPopover>
+
+        <GPopover class="mt-1" mode="interest" popover="hint">
+          <template #activator="{ binding }">
+            <GButton v-bind="binding" @click="theme = theme === 'dark' ? 'light' : 'dark'">
+              <template #icon>
+                {{ theme === "dark" ? "☀️" : "🌙" }}
+              </template>
+            </GButton>
+          </template>
+
+          <GCard class="max-w-64 rounded border p-2 text-sm">
+            {{ theme === "dark" ? "Switch to light theme" : "Switch to dark theme" }}
+          </GCard>
+        </GPopover>
+
+        <GPopover class="mt-1" mode="interest" popover="hint">
+          <template #activator="{ binding }">
+            <GButton v-bind="binding" @click="copyLink">
+              {{ copied ? "Copied!" : "Share" }}
+            </GButton>
+          </template>
+
+          <GCard class="max-w-64 rounded border p-2 text-sm">
+            Copy a link to this playground state
+          </GCard>
+        </GPopover>
+
+        <GPopover class="mt-1" mode="interest" popover="hint">
+          <template #activator="{ binding }">
+            <GCard
+              is="a"
+              interactive
+              variant="surface-2"
+              href="https://github.com/Jclong98/goose"
+              target="_blank"
+              rel="noopener"
+              v-bind="binding"
+              class="justify-center rounded border px-3"
+            >
+              GitHub
+            </GCard>
+          </template>
+
+          <GCard class="max-w-64 rounded border p-2 text-sm"> View on GitHub </GCard>
+        </GPopover>
       </div>
     </header>
 
