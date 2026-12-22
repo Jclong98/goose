@@ -46,6 +46,10 @@ export default defineConfig({
   description: "Goose UI docs",
   buildEnd: fixCssLayerOrder,
   vite: {
+    // Pin the dev port alongside the playground's (5199): `docs:dev`
+    // starts both in parallel, and a drifted docs port breaks the
+    // expected http://localhost:5173 URL.
+    server: { port: 5173, strictPort: true },
     resolve: {
       alias: {
         "@": srcDir,

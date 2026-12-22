@@ -5,6 +5,10 @@ import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  // The docs hardcode this URL for "Open in Playground" links during
+  // `vitepress dev`, and `docs:dev` starts both servers in parallel, so
+  // the port must not drift to 5174 etc. when docs grabs 5173 first.
+  server: { port: 5199, strictPort: true },
   plugins: [vue(), tailwindcss()],
   optimizeDeps: {
     // @vue/repl relies on Vite's `?worker` handling for Monaco's web workers

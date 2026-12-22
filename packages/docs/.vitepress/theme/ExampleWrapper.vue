@@ -43,30 +43,43 @@ const playgroundHref = computed(() => {
       </button>
 
       <!-- Open in playground link -->
-      <a
-        v-if="playgroundHref"
-        class="example-wrapper-playground border-l border-(--vp-c-divider)"
-        :href="playgroundHref"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Open this example in the Goose Playground"
-        aria-label="Open this example in the Goose Playground"
-      >
-        <Playground />
-      </a>
+      <GPopover v-if="playgroundHref" mode="interest">
+        <template #activator="{ binding }">
+          <a
+            v-bind="binding"
+            class="example-wrapper-playground border-l border-(--vp-c-divider)"
+            :href="playgroundHref"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open this example in the Goose Playground"
+          >
+            <Playground />
+          </a>
+        </template>
+
+        <GCard class="mt-1 rounded border px-3 py-1">
+          Open this example in the Goose Playground
+        </GCard>
+      </GPopover>
 
       <!-- GitHub source link -->
-      <a
-        v-if="sourceUrl"
-        class="example-wrapper-github border-l border-(--vp-c-divider)"
-        :href="sourceUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="View source on GitHub"
-        aria-label="View source on GitHub"
-      >
-        <GitHub />
-      </a>
+      <GPopover v-if="playgroundHref" mode="interest">
+        <template #activator="{ binding }">
+          <a
+            v-if="sourceUrl"
+            v-bind="binding"
+            class="example-wrapper-github border-l border-(--vp-c-divider)"
+            :href="sourceUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View source on GitHub"
+          >
+            <GitHub />
+          </a>
+        </template>
+
+        <GCard class="mt-1 rounded border px-3 py-1"> View source on GitHub </GCard>
+      </GPopover>
     </div>
 
     <!-- code block -->
