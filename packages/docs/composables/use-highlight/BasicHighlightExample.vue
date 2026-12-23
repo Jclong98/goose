@@ -19,9 +19,7 @@ const { matchCount } = useHighlight(container, query, {
         placeholder="Type to highlight"
       />
     </label>
-    <p>
-      Matches: <strong>{{ matchCount }}</strong>
-    </p>
+    <p>Matches: <strong>{{ matchCount }}</strong></p>
     <div ref="container">
       The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. Pack my box
       with five dozen liquor jugs.

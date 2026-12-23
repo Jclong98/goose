@@ -12,9 +12,7 @@ const items = [
 
 <template>
   <div class="flex flex-col">
-    <p>
-      Selected: <strong>{{ selected.join(", ") || "none" }}</strong>
-    </p>
+    <p>Selected: <strong>{{ selected.join(", ") || "none" }}</strong></p>
     <GSegmentedControl label="Formatting" :items="items" inputType="checkbox" v-model="selected" />
   </div>
 </template>

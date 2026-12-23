@@ -12,9 +12,7 @@ const items = [
 
 <template>
   <div class="flex flex-col">
-    <p>
-      Selected: <strong>{{ value }}</strong>
-    </p>
+    <p>Selected: <strong>{{ value }}</strong></p>
     <GSegmentedControl label="View" :items="items" v-model="value" />
   </div>
 </template>

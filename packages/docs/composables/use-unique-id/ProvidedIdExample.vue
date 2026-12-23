@@ -13,8 +13,6 @@ const id = useUniqueId();
       type="text"
       placeholder="ID is provided through attrs"
     />
-    <p>
-      Current id: <strong>{{ id }}</strong>
-    </p>
+    <p>Current id: <strong>{{ id }}</strong></p>
   </div>
 </template>
