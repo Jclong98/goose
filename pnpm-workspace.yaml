@@ -1,9 +1,9 @@
 packages:
   - "packages/*"
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@1.2.0
-  vitest: 5.0.4
-  vite-plus: 1.2.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vitest: 5.1.2
+  vite-plus: 1.11.1
 allowBuilds:
   edgedriver: true
   esbuild: true
@@ -11,14 +11,7 @@ allowBuilds:
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
-  "@vitest/browser@*": 5.0.4
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: "*"
-    vitest: "*"
+  "@vitest/browser@*": 5.1.2
 minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-core@1.2.0"
   - "@voidzero-dev/vite-plus-darwin-arm64@1.2.0"
