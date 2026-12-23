@@ -19,12 +19,12 @@ This is a Vite+ monorepo. The root `vite.config.ts` only owns shared
 lint/format/check settings and cross-package tasks; each package keeps its
 own `vite.config.ts` and README.
 
-| Package                                                | Description                                                     |
-| ------------------------------------------------------ | --------------------------------------------------------------- |
-| [`packages/goose`](packages/goose/README.md)           | The publishable `@jclong98/goose` library, built with `vp pack` |
-| [`packages/dev`](packages/dev/README.md)               | Dev harness aliased straight at `packages/goose/src`            |
-| [`packages/playground`](packages/playground/README.md) | Standalone SFC playground, against the published package        |
-| [`packages/docs`](packages/docs/README.md)             | VitePress documentation site                                    |
+| Package                                                | Description                                                             |
+| ------------------------------------------------------ | ----------------------------------------------------------------------- |
+| [`packages/goose`](packages/goose/README.md)           | The publishable `@jclong98/goose` library, built with Vite library mode |
+| [`packages/dev`](packages/dev/README.md)               | Dev harness aliased straight at `packages/goose/src`                    |
+| [`packages/playground`](packages/playground/README.md) | Standalone SFC playground, against the published package                |
+| [`packages/docs`](packages/docs/README.md)             | VitePress documentation site                                            |
 
 ## Development
 

@@ -14,23 +14,23 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/goose.d.ts",
+      "types": "./dist/index.d.ts",
       "import": "./dist/goose.js"
     },
     "./components": {
-      "types": "./dist/components.d.ts",
+      "types": "./dist/components/index.d.ts",
       "import": "./dist/components.js"
     },
     "./composables": {
-      "types": "./dist/composables.d.ts",
+      "types": "./dist/composables/index.d.ts",
       "import": "./dist/composables.js"
     },
     "./directives": {
-      "types": "./dist/directives.d.ts",
+      "types": "./dist/directives/index.d.ts",
       "import": "./dist/directives.js"
     },
     "./integrations": {
-      "types": "./dist/integrations.d.ts",
+      "types": "./dist/integrations/index.d.ts",
       "import": "./dist/integrations.js"
     },
     "./style.css": "./dist/goose.css",
@@ -41,15 +41,13 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vue-tsc --build && vp pack",
-    "pack": "vp pack",
+    "build": "vue-tsc --build && vp build",
     "type-check": "vue-tsc --build",
     "test": "vp test run",
     "test:watch": "vp test watch",
     "test:coverage": "vp test run --coverage"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "^4.2.2",
     "@tsconfig/node22": "^22.0.5",
     "@types/node": "^25.5.0",
@@ -60,14 +58,12 @@
     "@vueuse/core": "^14.2.1",
     "globals": "^17.4.0",
     "jsdom": "^29.0.1",
-    "oxc-minify": "^0.154.0",
-    "postcss": "^8.5.35",
-    "postcss-import": "^17.0.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.2",
     "unimport": "^6.0.2",
-    "unplugin-vue": "^6.0.0",
     "vite": "catalog:",
+    "vite-plugin-dts": "5.1.2",
+    "vite-plugin-static-copy": "^4.1.1",
     "vite-plugin-vue-devtools": "^8.1.1",
     "vite-plus": "catalog:",
     "vitest": "catalog:",

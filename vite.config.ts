@@ -1,16 +1,9 @@
 import { defineConfig } from "vite-plus";
 
-// Workspace root: shared lint / format / staged checks and cross-package
-// tasks only. Each package owns its Vite, Vitest, and `pack` configuration
-// in its own vite.config.ts; `vp check`, `vp lint`, and `vp fmt` run from
-// here use the blocks below across the whole workspace.
 export default defineConfig({
-  // `vp dev` -> the dev harness, `vp pack` -> the publishable library.
-  // Other built-in commands (build, preview, ...) pick a package
-  // interactively, or use `vp -C packages/<name> <command>`.
   defaultPackage: {
     dev: "./packages/dev",
-    pack: "./packages/goose",
+    build: "./packages/goose",
   },
 
   staged: {

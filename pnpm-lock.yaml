@@ -191,7 +191,7 @@ importers:
     devDependencies:
       vite-plus:
         specifier: 'catalog:'
-        version: 1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)
+        version: 1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)
 
   packages/dev:
     dependencies:
@@ -268,9 +268,6 @@ importers:
 
   packages/goose:
     devDependencies:
-      '@tailwindcss/postcss':
-        specifier: ^4.3.5
-        version: 4.3.5
       '@tailwindcss/vite':
         specifier: ^4.2.2
         version: 4.2.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
@@ -301,15 +298,6 @@ importers:
       jsdom:
         specifier: ^29.0.1
         version: 29.0.1
-      oxc-minify:
-        specifier: ^0.154.0
-        version: 0.154.0
-      postcss:
-        specifier: ^8.5.35
-        version: 8.5.35
-      postcss-import:
-        specifier: ^17.0.1
-        version: 17.0.1(postcss@8.5.35)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -319,12 +307,15 @@ importers:
       unimport:
         specifier: ^6.0.2
         version: 6.0.2
-      unplugin-vue:
-        specifier: ^6.0.0
-        version: 6.2.0(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(supports-color@7.2.0)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(vue@3.5.31(typescript@6.0.2))(yaml@2.8.2)
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
+      vite-plugin-dts:
+        specifier: 5.1.2
+        version: 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(supports-color@7.2.0)(typescript@6.0.2)
+      vite-plugin-static-copy:
+        specifier: ^4.1.1
+        version: 4.1.1(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
       vite-plugin-vue-devtools:
         specifier: ^8.1.1
         version: 8.1.1(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(supports-color@7.2.0)(vue@3.5.31(typescript@6.0.2))
@@ -385,10 +376,6 @@ importers:
         version: 3.2.6(typescript@6.0.2)
 
 packages:
-
-  '@alloc/quick-lru@5.3.0':
-    resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
-    engines: {node: '>=10'}
 
   '@asamuzakjp/css-color@5.0.1':
     resolution: {integrity: sha512-2SZFvqMyvboVV1d15lMf7XiI3m7SDqXUuKaTymJYLN6dSGadqp+fVojqJlVoMlbZnlTmu3S0TLwLTJpvBMO1Aw==}
@@ -1190,6 +1177,15 @@ packages:
   '@rolldown/pluginutils@1.0.0-rc.2':
     resolution: {integrity: sha512-izyXV/v+cHiRfozX62W9htOAvwMo4/bXKDrQ+vom1L1qRuexPock/7VZDAhnpHCLNejd3NJ6hiab+tO0D44Rgw==}
 
+  '@rollup/pluginutils@5.6.1':
+    resolution: {integrity: sha512-UlITTvTz384lAedpWucinI8jncqZ8tTf4CqupMVwu5NAoLYkugx4qQuw6WhST2gYKjg5UKiklmg32imWF2bX8Q==}
+    engines: {node: '>=14.0.0'}
+    peerDependencies:
+      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0
+    peerDependenciesMeta:
+      rollup:
+        optional: true
+
   '@shikijs/core@3.23.0':
     resolution: {integrity: sha512-NSWQz0riNb67xthdm5br6lAkvpDJRTgB36fxlo37ZzM2yq0PQFFzbd8psqC2XMPgCzo1fW6cVi18+ArJ44wqgA==}
 
@@ -1217,17 +1213,8 @@ packages:
   '@tailwindcss/node@4.2.2':
     resolution: {integrity: sha512-pXS+wJ2gZpVXqFaUEjojq7jzMpTGf8rU6ipJz5ovJV6PUGmlJ+jvIwGrzdHdQ80Sg+wmQxUFuoW1UAAwHNEdFA==}
 
-  '@tailwindcss/node@4.3.5':
-    resolution: {integrity: sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g==}
-
   '@tailwindcss/oxide-android-arm64@4.2.2':
     resolution: {integrity: sha512-dXGR1n+P3B6748jZO/SvHZq7qBOqqzQ+yFrXpoOWWALWndF9MoSKAT3Q0fYgAzYzGhxNYOoysRvYlpixRBBoDg==}
-    engines: {node: '>= 20'}
-    cpu: [arm64]
-    os: [android]
-
-  '@tailwindcss/oxide-android-arm64@4.3.5':
-    resolution: {integrity: sha512-Se0z5xMqcSQanJD1IYmO0cGpK3iv0fp3ZsIT7xRJZ1Da5PghvNoc46zz4jIQn+aan3dV9T8AermFNN9QPmsh0Q==}
     engines: {node: '>= 20'}
     cpu: [arm64]
     os: [android]
@@ -1238,20 +1225,8 @@ packages:
     cpu: [arm64]
     os: [darwin]
 
-  '@tailwindcss/oxide-darwin-arm64@4.3.5':
-    resolution: {integrity: sha512-UPrgTDuUbvmqGMZuCnmI3FKee/tYKzKdp00/kuB4oSGB213VYg8QTdF7lVhnPoBXq/mIfJ+ILoBFqNOboWcMwQ==}
-    engines: {node: '>= 20'}
-    cpu: [arm64]
-    os: [darwin]
-
   '@tailwindcss/oxide-darwin-x64@4.2.2':
     resolution: {integrity: sha512-BlR+2c3nzc8f2G639LpL89YY4bdcIdUmiOOkv2GQv4/4M0vJlpXEa0JXNHhCHU7VWOKWT/CjqHdTP8aUuDJkuw==}
-    engines: {node: '>= 20'}
-    cpu: [x64]
-    os: [darwin]
-
-  '@tailwindcss/oxide-darwin-x64@4.3.5':
-    resolution: {integrity: sha512-E+p7HEtjI0b8D7kbbWxH067cGui6d4c79COGko9fAPVE3rwc1E7ld2HFCbaG86AOGWS5VKQYqZOaf38ya4uxTQ==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [darwin]
@@ -1262,33 +1237,14 @@ packages:
     cpu: [x64]
     os: [freebsd]
 
-  '@tailwindcss/oxide-freebsd-x64@4.3.5':
-    resolution: {integrity: sha512-yWEWcWyAG7rWOcTpJTjdhQ3pcaFY2h+0bqTRfgU3G2fz87ZU3AKdvdZKhslD+kyHnjBUWKvNdRYwIYC5dI1tIg==}
-    engines: {node: '>= 20'}
-    cpu: [x64]
-    os: [freebsd]
-
   '@tailwindcss/oxide-linux-arm-gnueabihf@4.2.2':
     resolution: {integrity: sha512-FPdhvsW6g06T9BWT0qTwiVZYE2WIFo2dY5aCSpjG/S/u1tby+wXoslXS0kl3/KXnULlLr1E3NPRRw0g7t2kgaQ==}
     engines: {node: '>= 20'}
     cpu: [arm]
     os: [linux]
 
-  '@tailwindcss/oxide-linux-arm-gnueabihf@4.3.5':
-    resolution: {integrity: sha512-WmeVjtJhZlr+smpqcdR2kQkkn6arHIJnUIBxTO2EJcTLGY1ecVXNo2hbSn8xc0IH2aEtys936iMWKGyj0GaKnA==}
-    engines: {node: '>= 20'}
-    cpu: [arm]
-    os: [linux]
-
   '@tailwindcss/oxide-linux-arm64-gnu@4.2.2':
     resolution: {integrity: sha512-4og1V+ftEPXGttOO7eCmW7VICmzzJWgMx+QXAJRAhjrSjumCwWqMfkDrNu1LXEQzNAwz28NCUpucgQPrR4S2yw==}
-    engines: {node: '>= 20'}
-    cpu: [arm64]
-    os: [linux]
-    libc: [glibc]
-
-  '@tailwindcss/oxide-linux-arm64-gnu@4.3.5':
-    resolution: {integrity: sha512-DTCSyucc6ShMp1QMqV5R94Z7xlgNgUzkGmFF1rL5HH2Qjy4eSmEqy+YLGkqqYvWa4sILtgrBt1JjRKbneQtiFQ==}
     engines: {node: '>= 20'}
     cpu: [arm64]
     os: [linux]
@@ -1301,13 +1257,6 @@ packages:
     os: [linux]
     libc: [musl]
 
-  '@tailwindcss/oxide-linux-arm64-musl@4.3.5':
-    resolution: {integrity: sha512-H9lsvO4x9E4nE4Hi8h7NHHw0O/kcVSu+iOyFHNGdYzazGgDjFHZbE6S3hQ8kMcbNXSBlMdNi67LV5EVqtpaJtw==}
-    engines: {node: '>= 20'}
-    cpu: [arm64]
-    os: [linux]
-    libc: [musl]
-
   '@tailwindcss/oxide-linux-x64-gnu@4.2.2':
     resolution: {integrity: sha512-rTAGAkDgqbXHNp/xW0iugLVmX62wOp2PoE39BTCGKjv3Iocf6AFbRP/wZT/kuCxC9QBh9Pu8XPkv/zCZB2mcMg==}
     engines: {node: '>= 20'}
@@ -1315,22 +1264,8 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@tailwindcss/oxide-linux-x64-gnu@4.3.5':
-    resolution: {integrity: sha512-4uxQvtBvPuIdl13WfUBj9xMZHH14PtHZ8OZdtLmdyDtG66sCa1t599NZT+jagkUzRtWhuul1qRZQ1nAJscXN5g==}
-    engines: {node: '>= 20'}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
-
   '@tailwindcss/oxide-linux-x64-musl@4.2.2':
     resolution: {integrity: sha512-XW3t3qwbIwiSyRCggeO2zxe3KWaEbM0/kW9e8+0XpBgyKU4ATYzcVSMKteZJ1iukJ3HgHBjbg9P5YPRCVUxlnQ==}
-    engines: {node: '>= 20'}
-    cpu: [x64]
-    os: [linux]
-    libc: [musl]
-
-  '@tailwindcss/oxide-linux-x64-musl@4.3.5':
-    resolution: {integrity: sha512-0JQAzs7jwbA7O6+z/adU+Jk3AXwsu3npAhtr5escXS7TqEqWcaDV7qHuI+0Vy/KQRuVGnLQREcSJWYauyV3oqg==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [linux]
@@ -1348,25 +1283,8 @@ packages:
       - '@emnapi/wasi-threads'
       - tslib
 
-  '@tailwindcss/oxide-wasm32-wasi@4.3.5':
-    resolution: {integrity: sha512-OJhFmlEfdzMr+avACdi40RPtnkW0B6hXyxL/8r+tnEHBWZji36CYRjEXrrvgBmaYsD3oEOBqwYFRKsYvzFe7Bw==}
-    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
-    bundledDependencies:
-      - '@napi-rs/wasm-runtime'
-      - '@emnapi/core'
-      - '@emnapi/runtime'
-      - '@tybys/wasm-util'
-      - '@emnapi/wasi-threads'
-      - tslib
-
   '@tailwindcss/oxide-win32-arm64-msvc@4.2.2':
     resolution: {integrity: sha512-qPmaQM4iKu5mxpsrWZMOZRgZv1tOZpUm+zdhhQP0VhJfyGGO3aUKdbh3gDZc/dPLQwW4eSqWGrrcWNBZWUWaXQ==}
-    engines: {node: '>= 20'}
-    cpu: [arm64]
-    os: [win32]
-
-  '@tailwindcss/oxide-win32-arm64-msvc@4.3.5':
-    resolution: {integrity: sha512-9o8jgthi+QE5eandnboiJT64VQfnIArfZzSTdgbhEK5aafdiu2jTW9Honi/mwYHxBZuH1vAC57IFyrh+0iK5Gg==}
     engines: {node: '>= 20'}
     cpu: [arm64]
     os: [win32]
@@ -1377,22 +1295,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@tailwindcss/oxide-win32-x64-msvc@4.3.5':
-    resolution: {integrity: sha512-XiKFfIy1RWe7qK4WqByxNW7Oz1/nkOy8o/BWhHminyV1PmpUd8Eedj5v2A8h2kpqeVlz6xRnwk9Fr/ZXNLcZfg==}
-    engines: {node: '>= 20'}
-    cpu: [x64]
-    os: [win32]
-
   '@tailwindcss/oxide@4.2.2':
     resolution: {integrity: sha512-qEUA07+E5kehxYp9BVMpq9E8vnJuBHfJEC0vPC5e7iL/hw7HR61aDKoVoKzrG+QKp56vhNZe4qwkRmMC0zDLvg==}
     engines: {node: '>= 20'}
-
-  '@tailwindcss/oxide@4.3.5':
-    resolution: {integrity: sha512-PynqGLZsZvwM9tqD/CUxkOIfyd6K5elZ2MooauzJryP/UqXYgi3yYbtt3N0Xe+MHV/eFKPFQCEfIKAqlAS1CBg==}
-    engines: {node: '>= 20'}
-
-  '@tailwindcss/postcss@4.3.5':
-    resolution: {integrity: sha512-FAV37Tlx9wBiT/hkfgVD0Q6CWsP2oUX3lf28nrfjW8+ksILjnpuFulUqWDfNR4/ZiEHHDRBX8DUTzD1Rys687A==}
 
   '@tailwindcss/vite@4.2.2':
     resolution: {integrity: sha512-mEiF5HO1QqCLXoNEfXVA1Tzo+cYsrqV7w9Juj2wdUFyW07JRenqMG225MvPwr3ZD9N1bFQj46X7r33iHxLUW0w==}
@@ -1978,6 +1883,10 @@ packages:
     resolution: {integrity: sha512-HqZ5rWlFjGiV0tDm3UxxgNRqsOTniqoKZu0pIAfh7TZQMGuZK+hH0drySty0si0QXj1ieop4+SkSfPZBPPkHig==}
     engines: {node: '>=14'}
 
+  anymatch@3.1.3:
+    resolution: {integrity: sha512-KMReFUr0B4t+D+OBkjR3KYqvocp2XaSzO55UcB6mgQMd3KbcE+mWTyvVV7D/zsdEbNnV6acZUutkiHQXvTr1Rw==}
+    engines: {node: '>= 8'}
+
   archiver-utils@5.0.2:
     resolution: {integrity: sha512-wuLJMmIBQYCsGZgYLTy5FIB2pF6Lfb6cXMSF8Qywwk3t20zWnAi7zLcQFdKQmIB8wyZpY5ER38x08GbwtR2cLA==}
     engines: {node: '>= 14'}
@@ -2080,6 +1989,10 @@ packages:
   bidi-js@1.0.3:
     resolution: {integrity: sha512-RKshQI1R3YQ+n9YJz2QQ147P66ELpa1FQEg20Dk8oW9t2KgLbpDLLp9aGZ7y8WHSshDknG0bknqGw5/tyCs5tw==}
 
+  binary-extensions@2.3.0:
+    resolution: {integrity: sha512-Ceh+7ox5qe7LJuLHoY0feh3pHuUDHAcRUeyL2VYghZwfpkNIy/+8Ocg0a3UuSoYzavmylwuLWQOf3hl0jjMMIw==}
+    engines: {node: '>=8'}
+
   birpc@2.9.0:
     resolution: {integrity: sha512-KrayHS5pBi69Xi9JmvoqrIgYGDkD6mcSe/i6YKi3w5kekCLzrX4+nawcXqrj2tIp50Kw/mT/s3p+GVK0A0sKxw==}
 
@@ -2088,6 +2001,10 @@ packages:
 
   brace-expansion@2.0.2:
     resolution: {integrity: sha512-Jt0vHyM+jmUBqojB7E1NIYadt0vI0Qxjxd2TErW94wDz+E2LAm5vKMXXwg6ZZBTHPuUlDgQHKXvjGBdfcF1ZDQ==}
+
+  braces@3.0.3:
+    resolution: {integrity: sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==}
+    engines: {node: '>=8'}
 
   browserslist@4.28.1:
     resolution: {integrity: sha512-ZC5Bd0LgJXgwGqUknZY/vkUQ04r8NXnJZ3yYi4vDmSiZmC/pdSN0NbNRPxZpbtO4uAfDUAFffO8IZoM3Gj8IkA==}
@@ -2139,6 +2056,10 @@ packages:
     resolution: {integrity: sha512-WDrybc/gKFpTYQutKIK6UvfcuxijIZfMfXaYm8NMsPQxSYvf+13fXUJ4rztGGbJcBQ/GF55gvrZ0Bc0bj/mqvg==}
     engines: {node: '>=20.18.1'}
 
+  chokidar@3.6.0:
+    resolution: {integrity: sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==}
+    engines: {node: '>= 8.10.0'}
+
   chokidar@5.0.0:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
     engines: {node: '>= 20.19.0'}
@@ -2164,6 +2085,9 @@ packages:
   commander@9.5.0:
     resolution: {integrity: sha512-KRs7WVDKg86PWiuAqhDrAQnTXZKraVcCc6vFdL14qrZ/DcWwuRo7VoiYXalXO7S5GKpqYiVEwCbgFDfxNHKJBQ==}
     engines: {node: ^12.20.0 || >=14}
+
+  compare-versions@6.1.1:
+    resolution: {integrity: sha512-4hm4VPpIecmlg59CHXnRDnqGplJFrbLG4aFEl5vl6cK1u76ws3LLvX7ikFnTDl5vo39sjWD6AaDPYodJp/NNHg==}
 
   compress-commons@6.0.2:
     resolution: {integrity: sha512-6FqVXeETqWPoGcfzrXb37E50NP0LXT8kAMu5ooZayhWWdgEY4lBEEcbQNXtkuKQsGduxiIcI4gOTsxTmuq/bSg==}
@@ -2324,10 +2248,6 @@ packages:
     resolution: {integrity: sha512-/ce7+jQ1PQ6rVXwe+jKEg5hW5ciicHwIQUagZkp6IufBoY3YDgdTTY1azVs0qoRgVmvsNB+rbjLJxDAeHHtwsQ==}
     engines: {node: '>=10.13.0'}
 
-  enhanced-resolve@5.27.3:
-    resolution: {integrity: sha512-2NjfiEb9rnQdwYRribMsOKy+XV7pCs4tMw3Irqmdfw6re4dHxGdTkrbdXH54kdkOy2SOPN191ORPDpWN4K9zQQ==}
-    engines: {node: '>=10.13.0'}
-
   entities@4.5.0:
     resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
     engines: {node: '>=0.12'}
@@ -2342,10 +2262,6 @@ packages:
 
   error-stack-parser-es@1.0.5:
     resolution: {integrity: sha512-5qucVt2XcuGMcEGgWI7i+yZpmpByQ8J1lHhcL7PwqCwu9FPP3VUXzT4ltHe5i2z9dePwEHcDVOAfSnHsOlCXRA==}
-
-  es-errors@1.3.0:
-    resolution: {integrity: sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==}
-    engines: {node: '>= 0.4'}
 
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
@@ -2438,6 +2354,10 @@ packages:
   fflate@0.8.3:
     resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
 
+  fill-range@7.1.1:
+    resolution: {integrity: sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==}
+    engines: {node: '>=8'}
+
   flatted@3.4.4:
     resolution: {integrity: sha512-5+ybhBZANEJxaH3X5evAFatUxLfEHSr7n6kYJ+1Qd0mUqr4eu9gIf6GDbWHf8RJijHrjjO8G+la14SlL2SeS1Q==}
 
@@ -2452,9 +2372,6 @@ packages:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
-
-  function-bind@1.1.2:
-    resolution: {integrity: sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==}
 
   geckodriver@6.1.0:
     resolution: {integrity: sha512-ZRXLa4ZaYTTgUO4Eefw+RsQCleugU2QLb1ME7qTYxxuRj51yAhfnXaItXNs5/vUzfIaDHuZ+YnSF005hfp07nQ==}
@@ -2481,6 +2398,13 @@ packages:
     resolution: {integrity: sha512-b1O07XYq8eRuVzBNgJLstU6FYc1tS6wnMtF1I1D9lE8LxZSOGZ7LhxN54yPP6mGw5f2CkXY2BQUL9Fx41qvcIg==}
     engines: {node: '>= 14'}
 
+  glob-parent@5.1.2:
+    resolution: {integrity: sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==}
+    engines: {node: '>= 6'}
+
+  glob-to-regexp@0.4.1:
+    resolution: {integrity: sha512-lkX1HJXwyMcprw/5YUZc2s7DrpAiHB21/V+E1rHUrVNokkvB6bqMzT0VfV6/86ZNabt1k14YOIaT7nDvOX3Iiw==}
+
   glob@10.5.0:
     resolution: {integrity: sha512-DfXN8DfhJ7NH3Oe7cFmu3NCu1wKbkReJ8TorzSAFbSKrlNaQSKfIzqYqVY8zlbs2NLBbWpRiU52GX2PbaBVNkg==}
     deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
@@ -2499,10 +2423,6 @@ packages:
   has-flag@4.0.0:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
     engines: {node: '>=8'}
-
-  hasown@2.0.4:
-    resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
-    engines: {node: '>= 0.4'}
 
   hast-util-to-html@9.0.5:
     resolution: {integrity: sha512-OguPdidb+fbHQSU4Q4ZiLKnzWo8Wwsf5bZfbvu7//a9oTYoqD/fWpe96NuHkoS9h0ccGOTe0C4NGXdtS0iObOw==}
@@ -2557,23 +2477,35 @@ packages:
     resolution: {integrity: sha512-XXADHxXmvT9+CRxhXg56LJovE+bmWnEWB78LB83VZTprKTmaC5QfruXocxzTZ2Kl0DNwKuBdlIhjL8LeY8Sf8Q==}
     engines: {node: '>= 12'}
 
-  is-core-module@2.19.0:
-    resolution: {integrity: sha512-9RFA8t3DI4yJRmG7MC+rbUmT7pRwW+YdIUdHqSmXgsjNdFNRqqWmlZm8iVxqL6SvuGXFK+MUhGZVPa68KUbZHw==}
-    engines: {node: '>= 0.4'}
+  is-binary-path@2.1.0:
+    resolution: {integrity: sha512-ZMERYes6pDydyuGidse7OsHxtbI7WVeUEozgR/g7rd0xUimYNlvZRE/K2MgZTjWy725IfelLeVcEM97mmtRGXw==}
+    engines: {node: '>=8'}
 
   is-docker@3.0.0:
     resolution: {integrity: sha512-eljcgEDlEns/7AXFosB5K/2nCM4P7FQPkGc/DWLy5rmFEWvZayGrik1d9/QIY5nJ4f9YsVvBkA6kJpHn9rISdQ==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
     hasBin: true
 
+  is-extglob@2.1.1:
+    resolution: {integrity: sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==}
+    engines: {node: '>=0.10.0'}
+
   is-fullwidth-code-point@3.0.0:
     resolution: {integrity: sha512-zymm5+u+sCsSWyD9qNaejV3DFvhCKclKdizYaJUuHA83RLjb7nSuGnddCHGv0hk+KY7BMAlsWeK4Ueg6EV6XQg==}
     engines: {node: '>=8'}
+
+  is-glob@4.0.3:
+    resolution: {integrity: sha512-xelSayHH36ZgE7ZWhli7pW34hNbNl8Ojv5KVmkJD4hBdD3th8Tfk9vYasLM+mXWOZhFkgZfxhLSnrwRr4elSSg==}
+    engines: {node: '>=0.10.0'}
 
   is-inside-container@1.0.0:
     resolution: {integrity: sha512-KIYLCCJghfHZxqjYBE7rEy0OBuTd5xCHS7tHVgvCLkx7StIoaxwNW3hCALgEUjFfeRk+MG/Qxmp/vtETEF3tRA==}
     engines: {node: '>=14.16'}
     hasBin: true
+
+  is-number@7.0.0:
+    resolution: {integrity: sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==}
+    engines: {node: '>=0.12.0'}
 
   is-plain-obj@4.1.0:
     resolution: {integrity: sha512-+Pgi+vMuUNkJyExiMBt5IlFoMyKnr5zhJ4Uspz58WOhBF5QoIZkFyNHIbBAtHwzVAgk5RtndVNsDRN61/mmDqg==}
@@ -2605,10 +2537,6 @@ packages:
 
   jiti@2.6.1:
     resolution: {integrity: sha512-ekilCSN1jwRvIbgeg/57YFh8qQDNbwDb9xT/qu2DAHbFFZUicIl4ygVaAvzveMhMVr3LnpSKTNnwt8PoOfmKhQ==}
-    hasBin: true
-
-  jiti@2.7.0:
-    resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
 
   js-beautify@1.15.4:
@@ -2854,9 +2782,6 @@ packages:
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
-  magic-string@1.4.3:
-    resolution: {integrity: sha512-z12OxmaPGE0F4xlpGdjuAUckipLpQlTAuAmyGhNoD7ODpYUzvDfvtxUbjM/jwznyP178oju/KDdyi220wNJ0RQ==}
-
   magic-string@1.5.2:
     resolution: {integrity: sha512-2qRBu+k3e4ZLm5+37y3SCuyZTKnb0wu+yl31AHzCOS18Ys4KU4KRhcVb07LEGwiU7biGuHR1Bc6bWlovOUByaA==}
 
@@ -3009,6 +2934,10 @@ packages:
       vite-plus:
         optional: true
 
+  p-map@7.1.2:
+    resolution: {integrity: sha512-pwkZBFsy3HUZPeQjWLqYeSxW7tZS+3sCitdRIaEgnib19IJOsZIlNfsKr7yHr9pYpJQTbTkzboRLvngjgjv7ag==}
+    engines: {node: '>=18'}
+
   pac-proxy-agent@7.2.0:
     resolution: {integrity: sha512-TEB8ESquiLMc0lV8vcd5Ql/JAKAoyzHFXaStwjkzpOpC5Yv+pIzLfHvjTSdf3vpa2bMiUQrg9i6276yn8666aA==}
     engines: {node: '>= 14'}
@@ -3049,9 +2978,6 @@ packages:
     resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
     engines: {node: '>=8'}
 
-  path-parse@1.0.7:
-    resolution: {integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==}
-
   path-scurry@1.11.1:
     resolution: {integrity: sha512-Xa4Nw17FS9ApQFJ9umLiJS4orGjm7ZzwUrwamcGQuHSzDyth9boKDaycYdDcZDuqYATXw4HFXgaqWTctW/v1HA==}
     engines: {node: '>=16 || 14 >=14.18'}
@@ -3067,6 +2993,10 @@ packages:
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
+
+  picomatch@2.3.2:
+    resolution: {integrity: sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==}
+    engines: {node: '>=8.6'}
 
   picomatch@4.0.4:
     resolution: {integrity: sha512-QP88BAKvMam/3NxH6vj2o21R6MjxZUAd6nlwAS/pnGvN9IVLocLHxGYIzFhg6fUQ+5th6P4dv4eW9jX3DSIj7A==}
@@ -3085,15 +3015,6 @@ packages:
   pngjs@7.0.0:
     resolution: {integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==}
     engines: {node: '>=14.19.0'}
-
-  postcss-import@17.0.1:
-    resolution: {integrity: sha512-lthLZRa+sMc/xo+lG7TMUvOviwP9ngR0VULnvfXTyOE3JIc0mFrbjcubI6Jx52X+B3IKt9yfp6wwVWE768JezA==}
-    engines: {node: '>=22.0.0'}
-    peerDependencies:
-      postcss: ^8.0.0
-
-  postcss-value-parser@4.2.0:
-    resolution: {integrity: sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==}
 
   postcss@8.5.35:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
@@ -3148,9 +3069,6 @@ packages:
   react-is@17.0.2:
     resolution: {integrity: sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==}
 
-  read-cache@1.0.2:
-    resolution: {integrity: sha512-/peqiBB/n07gQGLsWaHho3WfvUyRscw0gYTsEFMhrIe/nWLkYaf5SbKYjGYqtRV3aPwykJgF2VEMo1ac4bnsGA==}
-
   readable-stream@2.3.8:
     resolution: {integrity: sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA==}
 
@@ -3160,6 +3078,10 @@ packages:
 
   readdir-glob@1.1.3:
     resolution: {integrity: sha512-v05I2k7xN8zXvPD9N+z/uhXPaj0sUFCe2rcWZIpBsqxfP7xXFQ0tipAd/wjj1YxWyWtUS5IDJpOG82JKt2EAVA==}
+
+  readdirp@3.6.0:
+    resolution: {integrity: sha512-hOS089on8RduqdbhvQ5Z37A0ESjsqz6qnRcffsMU3495FuTdqSm+7bhJ29JvIOsBDEEnan5DPu9t3To9VRlMzA==}
+    engines: {node: '>=8.10.0'}
 
   readdirp@5.0.0:
     resolution: {integrity: sha512-9u/XQ1pvrQtYyMpZe7DXKv2p5CNvyVwzUB6uhLAnQwHMSgKMBR62lc7AHljaeteeHXn11XTAaLLUVZYVZyuRBQ==}
@@ -3181,11 +3103,6 @@ packages:
   require-from-string@2.0.2:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
     engines: {node: '>=0.10.0'}
-
-  resolve@1.22.14:
-    resolution: {integrity: sha512-1ZjYvR9sbkiwC5+9QHetqW5HmA2pHRMaoupD01t2HlYnV/vydC2zPwLixhsMieSWVZt0JJRg5LVIk0Ow1D/TrA==}
-    engines: {node: '>= 0.4'}
-    hasBin: true
 
   resq@1.11.0:
     resolution: {integrity: sha512-G10EBz+zAAy3zUd/CDoBbXRL6ia9kOo3xRHrMDsHljI0GDkhYlyjwoCx5+3eCC4swi1uCoZQhskuJkj7Gp57Bw==}
@@ -3339,10 +3256,6 @@ packages:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
     engines: {node: '>=8'}
 
-  supports-preserve-symlinks-flag@1.0.0:
-    resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
-    engines: {node: '>= 0.4'}
-
   symbol-tree@3.2.4:
     resolution: {integrity: sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==}
 
@@ -3357,10 +3270,6 @@ packages:
 
   tapable@2.3.0:
     resolution: {integrity: sha512-g9ljZiwki/LfxmQADO3dEY1CbpmXT5Hm2fJ+QaGKwSXUylMybePR7/67YW7jOrrvjEgL1Fmz5kzyAjWVWLlucg==}
-    engines: {node: '>=6'}
-
-  tapable@2.3.6:
-    resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
 
   tar-fs@3.1.2:
@@ -3401,6 +3310,10 @@ packages:
   tldts@7.0.25:
     resolution: {integrity: sha512-keinCnPbwXEUG3ilrWQZU+CqcTTzHq9m2HhoUP2l7Xmi8l1LuijAXLpAJ5zRW+ifKTNscs4NdCkfkDCBYm352w==}
     hasBin: true
+
+  to-regex-range@5.0.1:
+    resolution: {integrity: sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==}
+    engines: {node: '>=8.0'}
 
   totalist@3.0.1:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
@@ -3474,6 +3387,36 @@ packages:
   unist-util-visit@5.1.0:
     resolution: {integrity: sha512-m+vIdyeCOpdr/QeQCu2EzxX/ohgS8KbnPDgFni4dQsfSCtpz8UqDyY5GjRru8PDKuYn7Fq19j1CQ+nJSsGKOzg==}
 
+  unplugin-dts@1.1.2:
+    resolution: {integrity: sha512-RDqy90XUmFj6rz4U5YoTMdYdaCJe2ZnQZaWIjkWS4952Gv0zBTQyqWtlGgVMPYHa982dURvyoc+sUOFIcDFv+w==}
+    peerDependencies:
+      '@microsoft/api-extractor': '>=7'
+      '@rspack/core': ^1
+      '@vue/language-core': ^3.1.5
+      esbuild: '*'
+      rolldown: '*'
+      rollup: '>=3'
+      typescript: '>=4'
+      vite: '>=3'
+      webpack: ^4 || ^5
+    peerDependenciesMeta:
+      '@microsoft/api-extractor':
+        optional: true
+      '@rspack/core':
+        optional: true
+      '@vue/language-core':
+        optional: true
+      esbuild:
+        optional: true
+      rolldown:
+        optional: true
+      rollup:
+        optional: true
+      vite:
+        optional: true
+      webpack:
+        optional: true
+
   unplugin-utils@0.3.1:
     resolution: {integrity: sha512-5lWVjgi6vuHhJ526bI4nlCOmkCIF3nnfXkCMDeMJrtdvxTs6ZFCM8oNufGTsDbKv/tJ/xj8RpvXjRuPBZJuJog==}
     engines: {node: '>=20.19.0'}
@@ -3487,12 +3430,6 @@ packages:
     peerDependenciesMeta:
       '@nuxt/kit':
         optional: true
-
-  unplugin-vue@6.2.0:
-    resolution: {integrity: sha512-/FRiRuBu8AFzeF9qetgMLrDJtBGvJTOn/TqA0DiURIYT8IMAttXajjMO7UM2oK07R5ZX3mFW+OGe/reYEq9wSQ==}
-    engines: {node: '>=18.0.0'}
-    peerDependencies:
-      vue: ^3.2.25
 
   unplugin@2.3.11:
     resolution: {integrity: sha512-5uKD0nqiYVzlmCRs01Fhs2BdkEgBS3SAVP6ndrBsuK42iC2+JHyxM05Rm9G8+5mkmRtzMZGY8Ct5+mliZxU/Ww==}
@@ -3534,6 +3471,20 @@ packages:
     peerDependencies:
       vite: ^2.6.0 || ^3.0.0 || ^4.0.0 || ^5.0.0-0 || ^6.0.0-0 || ^7.0.0-0
 
+  vite-plugin-dts@5.1.2:
+    resolution: {integrity: sha512-1bXUz836sWq6ewEMQre3ZtNFVfZk/92DppgCCKP8tWx/NWwV2wHuXlRHb2TztHjbikPxvyAGLGu7hVh94Plwww==}
+    peerDependencies:
+      '@microsoft/api-extractor': '>=7'
+      rollup: '>=3'
+      vite: '>=3'
+    peerDependenciesMeta:
+      '@microsoft/api-extractor':
+        optional: true
+      rollup:
+        optional: true
+      vite:
+        optional: true
+
   vite-plugin-inspect@11.3.3:
     resolution: {integrity: sha512-u2eV5La99oHoYPHE6UvbwgEqKKOQGz86wMg40CCosP6q8BkB6e5xPneZfYagK4ojPJSj5anHCrnvC20DpwVdRA==}
     engines: {node: '>=14'}
@@ -3543,6 +3494,12 @@ packages:
     peerDependenciesMeta:
       '@nuxt/kit':
         optional: true
+
+  vite-plugin-static-copy@4.1.1:
+    resolution: {integrity: sha512-GrlA8YklrAfSyxJ4M3fdQLOo9oNkp56IM9FYgX/WtEgeIFkPwhu4wzpufBCIuNKCa6Fn77FkRdYxkHqV0FwjAw==}
+    engines: {node: ^22.0.0 || >=24.0.0}
+    peerDependencies:
+      vite: ^6.0.0 || ^7.0.0 || ^8.0.0
 
   vite-plugin-vue-devtools@8.1.1:
     resolution: {integrity: sha512-9qTpOmZ2vHpvlI9hdVXAQ1Ry4I8GcBArU7aPi0qfIaV7fQIXy0L1nb6X4mFY2Gw0dYshHuLbIl0Ulb572SCjsQ==}
@@ -3837,8 +3794,6 @@ packages:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
 snapshots:
-
-  '@alloc/quick-lru@5.3.0': {}
 
   '@asamuzakjp/css-color@5.0.1':
     dependencies:
@@ -4409,6 +4364,12 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.0-rc.2': {}
 
+  '@rollup/pluginutils@5.6.1':
+    dependencies:
+      '@types/estree': 1.0.8
+      estree-walker: 2.0.2
+      picomatch: 4.0.7
+
   '@shikijs/core@3.23.0':
     dependencies:
       '@shikijs/types': 3.23.0
@@ -4457,86 +4418,40 @@ snapshots:
       source-map-js: 1.2.2
       tailwindcss: 4.2.2
 
-  '@tailwindcss/node@4.3.5':
-    dependencies:
-      '@jridgewell/remapping': 2.3.5
-      enhanced-resolve: 5.27.3
-      jiti: 2.7.0
-      lightningcss: 1.33.0
-      magic-string: 1.4.3
-      source-map-js: 1.2.2
-      tailwindcss: 4.3.5
-
   '@tailwindcss/oxide-android-arm64@4.2.2':
-    optional: true
-
-  '@tailwindcss/oxide-android-arm64@4.3.5':
     optional: true
 
   '@tailwindcss/oxide-darwin-arm64@4.2.2':
     optional: true
 
-  '@tailwindcss/oxide-darwin-arm64@4.3.5':
-    optional: true
-
   '@tailwindcss/oxide-darwin-x64@4.2.2':
-    optional: true
-
-  '@tailwindcss/oxide-darwin-x64@4.3.5':
     optional: true
 
   '@tailwindcss/oxide-freebsd-x64@4.2.2':
     optional: true
 
-  '@tailwindcss/oxide-freebsd-x64@4.3.5':
-    optional: true
-
   '@tailwindcss/oxide-linux-arm-gnueabihf@4.2.2':
-    optional: true
-
-  '@tailwindcss/oxide-linux-arm-gnueabihf@4.3.5':
     optional: true
 
   '@tailwindcss/oxide-linux-arm64-gnu@4.2.2':
     optional: true
 
-  '@tailwindcss/oxide-linux-arm64-gnu@4.3.5':
-    optional: true
-
   '@tailwindcss/oxide-linux-arm64-musl@4.2.2':
-    optional: true
-
-  '@tailwindcss/oxide-linux-arm64-musl@4.3.5':
     optional: true
 
   '@tailwindcss/oxide-linux-x64-gnu@4.2.2':
     optional: true
 
-  '@tailwindcss/oxide-linux-x64-gnu@4.3.5':
-    optional: true
-
   '@tailwindcss/oxide-linux-x64-musl@4.2.2':
-    optional: true
-
-  '@tailwindcss/oxide-linux-x64-musl@4.3.5':
     optional: true
 
   '@tailwindcss/oxide-wasm32-wasi@4.2.2':
     optional: true
 
-  '@tailwindcss/oxide-wasm32-wasi@4.3.5':
-    optional: true
-
   '@tailwindcss/oxide-win32-arm64-msvc@4.2.2':
     optional: true
 
-  '@tailwindcss/oxide-win32-arm64-msvc@4.3.5':
-    optional: true
-
   '@tailwindcss/oxide-win32-x64-msvc@4.2.2':
-    optional: true
-
-  '@tailwindcss/oxide-win32-x64-msvc@4.3.5':
     optional: true
 
   '@tailwindcss/oxide@4.2.2':
@@ -4553,29 +4468,6 @@ snapshots:
       '@tailwindcss/oxide-wasm32-wasi': 4.2.2
       '@tailwindcss/oxide-win32-arm64-msvc': 4.2.2
       '@tailwindcss/oxide-win32-x64-msvc': 4.2.2
-
-  '@tailwindcss/oxide@4.3.5':
-    optionalDependencies:
-      '@tailwindcss/oxide-android-arm64': 4.3.5
-      '@tailwindcss/oxide-darwin-arm64': 4.3.5
-      '@tailwindcss/oxide-darwin-x64': 4.3.5
-      '@tailwindcss/oxide-freebsd-x64': 4.3.5
-      '@tailwindcss/oxide-linux-arm-gnueabihf': 4.3.5
-      '@tailwindcss/oxide-linux-arm64-gnu': 4.3.5
-      '@tailwindcss/oxide-linux-arm64-musl': 4.3.5
-      '@tailwindcss/oxide-linux-x64-gnu': 4.3.5
-      '@tailwindcss/oxide-linux-x64-musl': 4.3.5
-      '@tailwindcss/oxide-wasm32-wasi': 4.3.5
-      '@tailwindcss/oxide-win32-arm64-msvc': 4.3.5
-      '@tailwindcss/oxide-win32-x64-msvc': 4.3.5
-
-  '@tailwindcss/postcss@4.3.5':
-    dependencies:
-      '@alloc/quick-lru': 5.3.0
-      '@tailwindcss/node': 4.3.5
-      '@tailwindcss/oxide': 4.3.5
-      postcss: 8.5.35
-      tailwindcss: 4.3.5
 
   '@tailwindcss/vite@4.2.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))':
     dependencies:
@@ -4702,12 +4594,12 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/browser-preview@5.1.2(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)':
+  '@vitest/browser-preview@5.1.2(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)':
     dependencies:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.15(@testing-library/dom@10.4.2)
-      '@vitest/browser': 5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
-      vitest: 5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1)
+      '@vitest/browser': 5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
+      vitest: 5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1)
     transitivePeerDependencies:
       - '@vitest/browser-webdriverio'
       - '@vitest/ui'
@@ -4729,10 +4621,10 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/browser-webdriverio@5.0.0(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)(webdriverio@9.27.0(supports-color@7.2.0))':
+  '@vitest/browser-webdriverio@5.0.0(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)(webdriverio@9.27.0(supports-color@7.2.0))':
     dependencies:
-      '@vitest/browser': 5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
-      vitest: 5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1)
+      '@vitest/browser': 5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
+      vitest: 5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1)
       webdriverio: 9.27.0(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@vitest/browser-preview'
@@ -4764,17 +4656,17 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/browser@5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)':
+  '@vitest/browser@5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)':
     dependencies:
       '@blazediff/core': 1.10.0
-      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
-      '@vitest/ui': 5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
+      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
+      '@vitest/ui': 5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
       '@vitest/utils': 5.1.2
       magic-string: 1.5.2
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1)
+      vitest: 5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1)
       ws: 8.23.4
     transitivePeerDependencies:
       - '@vitest/browser-preview'
@@ -4794,14 +4686,14 @@ snapshots:
     optionalDependencies:
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
 
-  '@vitest/mocker@5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))':
+  '@vitest/mocker@5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.5.2
     optionalDependencies:
-      vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
+      vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
 
   '@vitest/pretty-format@5.1.2':
     dependencies:
@@ -4830,7 +4722,7 @@ snapshots:
       - '@vitest/browser-webdriverio'
       - vite
 
-  '@vitest/ui@5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)':
+  '@vitest/ui@5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)':
     dependencies:
       '@vitest/utils': 5.1.2
       fflate: 0.8.3
@@ -4838,7 +4730,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1)
+      vitest: 5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1)
     transitivePeerDependencies:
       - '@vitest/browser-preview'
       - '@vitest/browser-webdriverio'
@@ -4880,7 +4772,7 @@ snapshots:
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
 
-  '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)':
+  '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)':
     dependencies:
       '@oxc-project/types': 0.163.0
       lightningcss: 1.33.0
@@ -4901,7 +4793,7 @@ snapshots:
       '@vue/language-core': 3.4.4
       esbuild: 0.27.3
       fsevents: 2.3.3
-      jiti: 2.7.0
+      jiti: 2.6.1
       napi-windows-process-start-time: 0.1.0
       publint: 0.3.18
       typescript: 6.0.2
@@ -5241,6 +5133,11 @@ snapshots:
 
   ansis@4.2.0: {}
 
+  anymatch@3.1.3:
+    dependencies:
+      normalize-path: 3.0.0
+      picomatch: 2.3.2
+
   archiver-utils@5.0.2:
     dependencies:
       glob: 10.5.0
@@ -5335,6 +5232,8 @@ snapshots:
     dependencies:
       require-from-string: 2.0.2
 
+  binary-extensions@2.3.0: {}
+
   birpc@2.9.0: {}
 
   boolbase@1.0.0: {}
@@ -5342,6 +5241,10 @@ snapshots:
   brace-expansion@2.0.2:
     dependencies:
       balanced-match: 1.0.2
+
+  braces@3.0.3:
+    dependencies:
+      fill-range: 7.1.1
 
   browserslist@4.28.1:
     dependencies:
@@ -5404,6 +5307,18 @@ snapshots:
       undici: 7.24.5
       whatwg-mimetype: 4.0.0
 
+  chokidar@3.6.0:
+    dependencies:
+      anymatch: 3.1.3
+      braces: 3.0.3
+      glob-parent: 5.1.2
+      is-binary-path: 2.1.0
+      is-glob: 4.0.3
+      normalize-path: 3.0.0
+      readdirp: 3.6.0
+    optionalDependencies:
+      fsevents: 2.3.3
+
   chokidar@5.0.0:
     dependencies:
       readdirp: 5.0.0
@@ -5425,6 +5340,8 @@ snapshots:
   commander@10.0.1: {}
 
   commander@9.5.0: {}
+
+  compare-versions@6.1.1: {}
 
   compress-commons@6.0.2:
     dependencies:
@@ -5592,11 +5509,6 @@ snapshots:
       graceful-fs: 4.2.11
       tapable: 2.3.0
 
-  enhanced-resolve@5.27.3:
-    dependencies:
-      graceful-fs: 4.2.11
-      tapable: 2.3.6
-
   entities@4.5.0: {}
 
   entities@6.0.1: {}
@@ -5604,8 +5516,6 @@ snapshots:
   entities@7.0.1: {}
 
   error-stack-parser-es@1.0.5: {}
-
-  es-errors@1.3.0: {}
 
   es-module-lexer@2.3.2: {}
 
@@ -5711,6 +5621,10 @@ snapshots:
 
   fflate@0.8.3: {}
 
+  fill-range@7.1.1:
+    dependencies:
+      to-regex-range: 5.0.1
+
   flatted@3.4.4: {}
 
   focus-trap@8.0.0:
@@ -5724,8 +5638,6 @@ snapshots:
 
   fsevents@2.3.3:
     optional: true
-
-  function-bind@1.1.2: {}
 
   geckodriver@6.1.0(supports-color@7.2.0):
     dependencies:
@@ -5756,6 +5668,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  glob-parent@5.1.2:
+    dependencies:
+      is-glob: 4.0.3
+
+  glob-to-regexp@0.4.1: {}
+
   glob@10.5.0:
     dependencies:
       foreground-child: 3.3.1
@@ -5772,10 +5690,6 @@ snapshots:
   grapheme-splitter@1.0.4: {}
 
   has-flag@4.0.0: {}
-
-  hasown@2.0.4:
-    dependencies:
-      function-bind: 1.1.2
 
   hast-util-to-html@9.0.5:
     dependencies:
@@ -5844,17 +5758,25 @@ snapshots:
 
   ip-address@10.1.0: {}
 
-  is-core-module@2.19.0:
+  is-binary-path@2.1.0:
     dependencies:
-      hasown: 2.0.4
+      binary-extensions: 2.3.0
 
   is-docker@3.0.0: {}
 
+  is-extglob@2.1.1: {}
+
   is-fullwidth-code-point@3.0.0: {}
+
+  is-glob@4.0.3:
+    dependencies:
+      is-extglob: 2.1.1
 
   is-inside-container@1.0.0:
     dependencies:
       is-docker: 3.0.0
+
+  is-number@7.0.0: {}
 
   is-plain-obj@4.1.0: {}
 
@@ -5879,8 +5801,6 @@ snapshots:
       '@pkgjs/parseargs': 0.11.0
 
   jiti@2.6.1: {}
-
-  jiti@2.7.0: {}
 
   js-beautify@1.15.4:
     dependencies:
@@ -6083,10 +6003,6 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  magic-string@1.4.3:
-    dependencies:
-      '@jridgewell/sourcemap-codec': 1.6.0
-
   magic-string@1.5.2:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -6221,6 +6137,7 @@ snapshots:
       '@oxc-minify/binding-win32-arm64-msvc': 0.154.0
       '@oxc-minify/binding-win32-ia32-msvc': 0.154.0
       '@oxc-minify/binding-win32-x64-msvc': 0.154.0
+    optional: true
 
   oxfmt@0.83.0(vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)):
     dependencies:
@@ -6247,7 +6164,7 @@ snapshots:
       '@oxfmt/binding-win32-x64-msvc': 0.83.0
       vite-plus: 1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)
 
-  oxfmt@0.83.0(vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)):
+  oxfmt@0.83.0(vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
@@ -6270,7 +6187,7 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.83.0
       '@oxfmt/binding-win32-ia32-msvc': 0.83.0
       '@oxfmt/binding-win32-x64-msvc': 0.83.0
-      vite-plus: 1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)
+      vite-plus: 1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)
 
   oxlint@1.98.0(vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)):
     optionalDependencies:
@@ -6295,7 +6212,7 @@ snapshots:
       '@oxlint/binding-win32-x64-msvc': 1.98.0
       vite-plus: 1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)
 
-  oxlint@1.98.0(vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)):
+  oxlint@1.98.0(vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.98.0
       '@oxlint/binding-android-arm64': 1.98.0
@@ -6316,7 +6233,9 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.98.0
       '@oxlint/binding-win32-ia32-msvc': 1.98.0
       '@oxlint/binding-win32-x64-msvc': 1.98.0
-      vite-plus: 1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)
+      vite-plus: 1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)
+
+  p-map@7.1.2: {}
 
   pac-proxy-agent@7.2.0(supports-color@7.2.0):
     dependencies:
@@ -6366,8 +6285,6 @@ snapshots:
 
   path-key@3.1.1: {}
 
-  path-parse@1.0.7: {}
-
   path-scurry@1.11.1:
     dependencies:
       lru-cache: 10.4.3
@@ -6380,6 +6297,8 @@ snapshots:
   perfect-debounce@2.1.0: {}
 
   picocolors@1.1.1: {}
+
+  picomatch@2.3.2: {}
 
   picomatch@4.0.4: {}
 
@@ -6398,15 +6317,6 @@ snapshots:
       pathe: 2.0.3
 
   pngjs@7.0.0: {}
-
-  postcss-import@17.0.1(postcss@8.5.35):
-    dependencies:
-      postcss: 8.5.35
-      postcss-value-parser: 4.2.0
-      read-cache: 1.0.2
-      resolve: 1.22.14
-
-  postcss-value-parser@4.2.0: {}
 
   postcss@8.5.35:
     dependencies:
@@ -6466,8 +6376,6 @@ snapshots:
 
   react-is@17.0.2: {}
 
-  read-cache@1.0.2: {}
-
   readable-stream@2.3.8:
     dependencies:
       core-util-is: 1.0.3
@@ -6490,6 +6398,10 @@ snapshots:
     dependencies:
       minimatch: 5.1.9
 
+  readdirp@3.6.0:
+    dependencies:
+      picomatch: 2.3.2
+
   readdirp@5.0.0: {}
 
   regex-recursion@6.0.2:
@@ -6505,13 +6417,6 @@ snapshots:
   require-directory@2.1.1: {}
 
   require-from-string@2.0.2: {}
-
-  resolve@1.22.14:
-    dependencies:
-      es-errors: 1.3.0
-      is-core-module: 2.19.0
-      path-parse: 1.0.7
-      supports-preserve-symlinks-flag: 1.0.0
 
   resq@1.11.0:
     dependencies:
@@ -6663,8 +6568,6 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  supports-preserve-symlinks-flag@1.0.0: {}
-
   symbol-tree@3.2.4: {}
 
   tabbable@6.4.0: {}
@@ -6674,8 +6577,6 @@ snapshots:
   tailwindcss@4.3.5: {}
 
   tapable@2.3.0: {}
-
-  tapable@2.3.6: {}
 
   tar-fs@3.1.2:
     dependencies:
@@ -6731,6 +6632,10 @@ snapshots:
   tldts@7.0.25:
     dependencies:
       tldts-core: 7.0.25
+
+  to-regex-range@5.0.1:
+    dependencies:
+      is-number: 7.0.0
 
   totalist@3.0.1: {}
 
@@ -6813,6 +6718,25 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.0.2
 
+  unplugin-dts@1.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(supports-color@7.2.0)(typescript@6.0.2):
+    dependencies:
+      '@rollup/pluginutils': 5.6.1
+      '@volar/typescript': 2.4.35(typescript@6.0.2)
+      compare-versions: 6.1.1
+      debug: 4.4.3(supports-color@7.2.0)
+      glob-to-regexp: 0.4.1
+      kolorist: 1.8.0
+      local-pkg: 1.1.2
+      magic-string: 0.30.21
+      typescript: 6.0.2
+      unplugin: 2.3.11
+    optionalDependencies:
+      '@vue/language-core': 3.2.6
+      esbuild: 0.27.3
+      vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
+    transitivePeerDependencies:
+      - supports-color
+
   unplugin-utils@0.3.1:
     dependencies:
       pathe: 2.0.3
@@ -6830,37 +6754,6 @@ snapshots:
       unplugin: 3.0.0
       unplugin-utils: 0.3.1
       vue: 3.5.31(typescript@6.0.2)
-
-  unplugin-vue@6.2.0(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(supports-color@7.2.0)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(vue@3.5.31(typescript@6.0.2))(yaml@2.8.2):
-    dependencies:
-      '@vue/reactivity': 3.5.31
-      debug: 4.4.3(supports-color@7.2.0)
-      unplugin: 2.3.11
-      vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
-      vue: 3.5.31(typescript@6.0.2)
-    transitivePeerDependencies:
-      - '@arethetypeswrong/core'
-      - '@types/node'
-      - '@vitejs/devtools'
-      - '@volar/typescript'
-      - '@vue/language-core'
-      - '@yuku-toolchain/wasm'
-      - esbuild
-      - jiti
-      - less
-      - publint
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - supports-color
-      - terser
-      - tsx
-      - typescript
-      - unplugin-unused
-      - unrun
-      - vue-tsc
-      - yaml
 
   unplugin@2.3.11:
     dependencies:
@@ -6907,6 +6800,20 @@ snapshots:
     dependencies:
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
 
+  vite-plugin-dts@5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(supports-color@7.2.0)(typescript@6.0.2):
+    dependencies:
+      unplugin-dts: 1.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(supports-color@7.2.0)(typescript@6.0.2)
+    optionalDependencies:
+      vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
+    transitivePeerDependencies:
+      - '@rspack/core'
+      - '@vue/language-core'
+      - esbuild
+      - rolldown
+      - supports-color
+      - typescript
+      - webpack
+
   vite-plugin-inspect@11.3.3(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(supports-color@7.2.0):
     dependencies:
       ansis: 4.2.0
@@ -6921,6 +6828,14 @@ snapshots:
       vite-dev-rpc: 1.1.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
     transitivePeerDependencies:
       - supports-color
+
+  vite-plugin-static-copy@4.1.1(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)):
+    dependencies:
+      chokidar: 3.6.0
+      p-map: 7.1.2
+      picocolors: 1.1.1
+      tinyglobby: 0.2.17
+      vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
 
   vite-plugin-vue-devtools@8.1.1(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.28(typescript@6.0.2))(@vue/language-core@3.2.6)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(supports-color@7.2.0)(vue@3.5.31(typescript@6.0.2)):
     dependencies:
@@ -7017,25 +6932,25 @@ snapshots:
       - vue-tsc
       - yaml
 
-  vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2):
+  vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2):
     dependencies:
       '@oxc-project/runtime': 0.163.0
       '@oxc-project/types': 0.163.0
       '@oxlint/plugins': 1.98.0
-      '@vitest/browser': 5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
-      '@vitest/browser-preview': 5.1.2(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
-      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
+      '@vitest/browser': 5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
+      '@vitest/browser-preview': 5.1.2(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
+      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
       '@vitest/pretty-format': 5.1.2
       '@vitest/snapshot': 5.1.2
       '@vitest/spy': 5.1.2
       '@vitest/utils': 5.1.2
-      oxfmt: 0.83.0(vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
-      oxlint: 1.98.0(vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
+      oxfmt: 0.83.0(vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
+      oxlint: 1.98.0(vite-plus@1.11.1(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(jsdom@29.0.1)(publint@0.3.18)(typescript@6.0.2)(vitest@5.1.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
       tsrs: 7.1.0-rc.5
-      vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
-      vitest: 5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1)
+      vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
+      vitest: 5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1)
     optionalDependencies:
-      '@vitest/browser-webdriverio': 5.0.0(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)(webdriverio@9.27.0(supports-color@7.2.0))
+      '@vitest/browser-webdriverio': 5.0.0(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)(webdriverio@9.27.0(supports-color@7.2.0))
       '@voidzero-dev/vite-plus-darwin-arm64': 1.11.1
       '@voidzero-dev/vite-plus-darwin-x64': 1.11.1
       '@voidzero-dev/vite-plus-linux-arm64-gnu': 1.11.1
@@ -7177,10 +7092,10 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vitest@5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1):
+  vitest@5.1.2(@types/node@25.5.0)(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(jsdom@29.0.1):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
+      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -7191,13 +7106,13 @@ snapshots:
       tinybench: 6.2.6
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
+      vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2)'
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 25.5.0
-      '@vitest/browser-preview': 5.1.2(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
-      '@vitest/browser-webdriverio': 5.0.0(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)(webdriverio@9.27.0(supports-color@7.2.0))
-      '@vitest/ui': 5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.7.0)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
+      '@vitest/browser-preview': 5.1.2(@vitest/browser-webdriverio@5.0.0)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
+      '@vitest/browser-webdriverio': 5.0.0(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)(webdriverio@9.27.0(supports-color@7.2.0))
+      '@vitest/ui': 5.1.2(@vitest/browser-preview@5.1.2)(@vitest/browser-webdriverio@5.0.0)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.5.0)(@volar/typescript@2.4.35(typescript@6.0.2))(@vue/language-core@3.4.4)(esbuild@0.27.3)(jiti@2.6.1)(publint@0.3.18)(typescript@6.0.2)(vue-tsc@3.2.6(typescript@6.0.2))(yaml@2.8.2))(vitest@5.1.2)
       jsdom: 29.0.1
     transitivePeerDependencies:
       - msw

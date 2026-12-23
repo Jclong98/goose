@@ -117,12 +117,12 @@ export default defineConfig({
 ## Development
 
 This package lives in the [goose monorepo](https://github.com/Jclong98/goose)
-and is built with [`vp pack`](https://viteplus.dev/guide/pack) (tsdown).
+and is built with Vite in [library mode](https://vite.dev/guide/build#library-mode).
 From the repo root:
 
 ```sh
 vp install                        # install workspace dependencies
-vp -C packages/goose run build    # type-check, then pack to dist/
+vp -C packages/goose run build    # type-check, then build to dist/
 vp -C packages/goose run test     # unit (jsdom) + browser (webdriverio) tests
 vp -C packages/goose run type-check
 ```
